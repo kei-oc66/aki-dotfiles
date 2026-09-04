@@ -8,9 +8,13 @@
 		};
 	};
 
-	outputs = { self, nixpkgs, home-manager, ... } : {
+	outputs = { self, nixpkgs, home-manager, ... } : 
+	let
+		system = "x86_64-linux";
+		pkgs = import nixpkgs { inherit system; };
+	in {
 		nixosConfigurations.nixos-aki = nixpkgs.lib.nixosSystem {
-			system = "x86_64-linux";
+			inherit system;
 			modules = [
 				./configuration.nix
 				home-manager.nixosModules.home-manager {
@@ -22,6 +26,38 @@
 					};
 				}
 			];
+		};
+
+		# `nix develop .#unreal` from inside your UnrealEngine source checkout
+		# gives Setup.sh / GenerateProjectFiles.sh / make a normal FHS layout
+		# to run against, which NixOS doesn't provide by default.
+		devShells.${system}.unreal = pkgs.buildFHSEnv {
+			name = "unreal-build-env";
+			targetPkgs = p: with p; [
+				dotnet-sdk_8
+				mono
+				clang
+				lld
+				cmake
+				python3
+				git
+				unzip
+				patchelf
+				ncurses5
+				libGL
+				vulkan-loader
+				libxkbcommon
+				alsa-lib
+				pipewire
+				libx11
+				libxcursor
+				libxi
+				libxrandr
+				libxinerama
+				libxext
+				libxrender
+			];
+			runScript = "bash";
 		};
 	};
 }

@@ -14,13 +14,6 @@
 
   time.timeZone = "Europe/Amsterdam";
 
-  i18n.defaultLocale = "en_US.UTF-8";
-  console = {
-    font = "Lat2-Terminus16";
-    keyMap = "us";
-    useXkbConfig = true;
-  };
-
   services.xserver = {
     enable = true;
     autoRepeatDelay = 200;
@@ -28,14 +21,22 @@
     windowManager.i3.enable = true;
   };
 
+  services.displayManager.ly.enable = true;
+
   users.users.aki= {
     shell = pkgs.zsh;
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "networkmanager" ];
     packages = with pkgs; [
       tree
     ];
   };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.aki = import ./home.nix;
+  }; 
 
   programs.zsh.enable = true;
   programs.firefox.enable = true;
@@ -49,7 +50,7 @@
   ];
 
   fonts.packages = with pkgs; [
-    nerd-fonst.jetbrains-mono
+    nerd-fonts.jetbrains-mono
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
