@@ -31,9 +31,10 @@
 		# `nix develop .#unreal` from inside your UnrealEngine source checkout
 		# gives Setup.sh / GenerateProjectFiles.sh / make a normal FHS layout
 		# to run against, which NixOS doesn't provide by default.
-		devShells.${system}.unreal = pkgs.buildFHSEnv {
+		devShells.${system}.unreal = (pkgs.buildFHSEnv {
 			name = "unreal-build-env";
 			targetPkgs = p: with p; [
+				bashInteractive
 				dotnet-sdk_8
 				mono
 				clang
@@ -44,7 +45,32 @@
 				unzip
 				patchelf
 				ncurses5
+				glib
+				nss
+				nspr
+				dbus
+				at-spi2-atk
+				at-spi2-core
+				atk
+				cups
+				libdrm
+				gtk3
+				libxscrnsaver
+				libxtst
+				libxcomposite
+				libxdamage
+				libxfixes
+				libxshmfence
+				pango
+				cairo
+				gdk-pixbuf
+				expat
+				fontconfig
+				freetype
+				systemd
 				libGL
+				mesa
+        libgbm
 				vulkan-loader
 				libxkbcommon
 				alsa-lib
@@ -56,8 +82,9 @@
 				libxinerama
 				libxext
 				libxrender
+        libxcb
 			];
 			runScript = "bash";
-		};
+		}).env;
 	};
 }

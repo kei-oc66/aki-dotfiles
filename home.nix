@@ -9,11 +9,23 @@
 		userEmail = "119925169+kei-oc66@users.noreply.github.com";
 	};
 	home.stateVersion = "26.05";
-	programs.zsh = {
+	programs.bash = {
 		enable = true;
-		autosuggestion.enable = true;
-		syntaxHighlighting.enable = true;
 	};
+
+  programs.bash = {
+    enable = true;
+    initExtra = ''
+        unreal() {
+            local proj_arg=""
+            if [ -n "$1" ]; then
+                proj_arg="\"$1\""
+            fi
+            setsid nix develop "$HOME/.aki-dotfiles#unreal" --command bash -c "cd \"$HOME/UnrealEngine\" && ./Engine/Binaries/Linux/UnrealEditor $proj_arg" > /tmp/unreal.log 2>&1 < /dev/null &
+            disown
+        }
+    '';
+  };
 
 	home.packages = with pkgs; [
 		rofi
