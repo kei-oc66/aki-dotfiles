@@ -9,10 +9,6 @@
 		userEmail = "119925169+kei-oc66@users.noreply.github.com";
 	};
 	home.stateVersion = "26.05";
-	programs.bash = {
-		enable = true;
-	};
-
   programs.bash = {
     enable = true;
     initExtra = ''
@@ -33,6 +29,7 @@
 		ripgrep
 		fzf
 		btop
+    fastfetch
 	];
 
 	programs.alacritty = {
