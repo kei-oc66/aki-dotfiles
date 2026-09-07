@@ -1,0 +1,14 @@
+# Editor temp/backup files
+#*#
+*~
+.#*
+
+# Nix build outputs
+result
+result-*
+
+# direnv cache (if you use it)
+.direnv/
+
+# OS junk
+.DS_Store
