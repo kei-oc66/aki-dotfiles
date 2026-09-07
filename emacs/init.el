@@ -5,6 +5,8 @@
 
 ;; --- Removes decorations ---
 (menu-bar-mode -1)
+
+;; --- ---
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
 
@@ -38,3 +40,15 @@
     (lambda ()
         (add-hook 'before-save-hook #'nix-format-buffer nil t)))
 (setq nix-nixfmt-bin "nixfmt-wrapper")
+
+;; --- envrc ---
+(envrc-global-mode +1)
+
+;; --- eglot ---
+(add-hook 'c-mode-hook 'eglot-ensure)
+(add-hook 'c++-mode-hook 'eglot-ensure)
+
+(with-eval-after-load 'evil
+  (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
+  (evil-define-key 'normal eglot-mode-map (kbd "gD") 'eglot-find-declaration))
+

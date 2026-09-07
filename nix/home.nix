@@ -33,6 +33,7 @@
     tmux
     feh
     telegram-desktop
+    direnv
     (writeShellScriptBin "nixfmt-wrapper" ''
       exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
     '')
@@ -71,7 +72,15 @@
         ivy
         rainbow-delimiters
         nix-mode
+        envrc
+        eglot
       ];
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableBashIntegration = true;
+    nix-direnv.enable = true;
   };
 
   services.emacs = {
