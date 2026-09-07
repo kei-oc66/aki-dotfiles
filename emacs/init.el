@@ -1,10 +1,10 @@
-;; --- UI cleanup (GUI-only calls guarded, safe under -nox) ---
-(when (display-graphic-p)
-  (menu-bar-mode -1)
-  (tool-bar-mode -1)
-  (scroll-bar-mode -1)
-  (set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 110))
+;; Redirect native compilation cache and auto-saves away from ~/.emacs.d
+(setq warning-minimum-level :error)
+(setq user-emacs-directory (expand-file-name "~/.cache/emacs/"))
 (setq inhibit-startup-screen t)
+
+;; --- Removes decorations ---
+(menu-bar-mode -1)
 
 ;; --- Evil mode ---
 (setq evil-want-keybinding nil)
@@ -25,7 +25,9 @@
 
 ;; --- Theme + modeline ---
 (require 'doom-themes)
-(load-theme 'doom-one t)
+(load-theme 'doom-old-hope t)
+(set-face-background 'default "#000000")
+(set-face-background 'fringe "#000000")
 (require 'doom-modeline)
 (doom-modeline-mode 1)
 
@@ -34,18 +36,11 @@
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (setq make-backup-files nil)
 (global-display-line-numbers-mode 1)
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-safe-themes
-   '("7de64ff2bb2f94d7679a7e9019e23c3bf1a6a04ba54341c36e7cf2d2e56e2bcc"
-     "0325a6b5eea7e5febae709dab35ec8648908af12cf2d2b569bedc8da0a3a81c1"
-     default)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+
+;; --- Nix ---
+(require 'nix-mode)
+(add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-mode))
+(add-hook 'nix-mode-hook
+    (lambda ()
+        (add-hook 'before-save-hook #'nix-format-buffer nil t)))
+(setq nix-nixfmt-bin "nixfmt-wrapper")

@@ -1,18 +1,30 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   systemd.services.unload-mt7921e-before-shutdown = {
     description = "Unload mt7921e before shutdown/reboot to avoid driver crash";
-    before = [ "shutdown.target" "reboot.target" "halt.target" ];
-    wantedBy = [ "shutdown.target" "reboot.target" "halt.target" ];
+    before = [
+      "shutdown.target"
+      "reboot.target"
+      "halt.target"
+    ];
+    wantedBy = [
+      "shutdown.target"
+      "reboot.target"
+      "halt.target"
+    ];
     unitConfig.DefaultDependencies = false;
     serviceConfig = {
       Type = "oneshot";
@@ -24,14 +36,17 @@
   networking.hostName = "nixos-aki";
   networking.networkmanager.enable = true;
 
-  time.timeZone = "Europe/Amsterdam";
+  time.timeZone = "Asia/Almaty";
 
   services.xserver = {
     enable = true;
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
     windowManager.i3.enable = true;
-    videoDrivers = [ "amdgpu" "nvidia" ];
+    videoDrivers = [
+      "amdgpu"
+      "nvidia"
+    ];
   };
 
   hardware.graphics = {
@@ -68,9 +83,12 @@
     IdleAction = "ignore";
   };
 
-  users.users.aki= {
+  users.users.aki = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
     shell = pkgs.bash;
     packages = with pkgs; [
       tree
@@ -90,10 +108,13 @@
   ];
 
   fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
+    nerd-fonts.bigblue-terminal
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.auto-optimise-store = true;
   nix.gc = {
     automatic = true;
@@ -106,4 +127,3 @@
   system.stateVersion = "26.05";
 
 }
-
