@@ -12,10 +12,6 @@
   };
   home.stateVersion = "26.05";
 
-  home.sessionVariables = {
-    COLORTERM = "truecolor";
-  };
-
   programs.bash = {
     enable = true;
     shellAliases = {
@@ -35,7 +31,6 @@
   };
 
   home.packages = with pkgs; [
-    rofi
     i3status
     ripgrep
     fzf
@@ -76,8 +71,8 @@
         evil-collection
         which-key
         magit
-        doom-themes
-        doom-modeline
+        standard-themes
+        base16-theme
         nerd-icons
         counsel
         ivy

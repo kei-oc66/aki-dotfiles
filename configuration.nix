@@ -103,7 +103,6 @@
   environment.systemPackages = with pkgs; [
     vim
     wget
-    neovim
     git
     alacritty
     pciutils
@@ -117,6 +116,7 @@
     "nix-command"
     "flakes"
   ];
+
   nix.settings.auto-optimise-store = true;
   nix.gc = {
     automatic = true;
