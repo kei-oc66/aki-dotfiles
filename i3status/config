@@ -5,17 +5,17 @@ general {
 
 order += "wireless _first_"
 order += "battery 1"
-order += "disk /"
+order += "cpu_usage"
 order += "memory"
 order += "tztime local"
 
 wireless _first_ {
-    format_up = "WiFi: (%quality at %essid) fake ip"
-    format_down = "WiFi: down"
+    format_up = "WiFi:%quality"
+    format_down = "WiFi:down"
 }
 
 battery 1 {
-    format = "%status %percentage %remaining"
+    format = "%status %percentage"
     format_down = "No battery"
     status_chr = " CHR"
     status_bat = " BAT"
@@ -26,12 +26,12 @@ battery 1 {
     last_full_capacity = true
 }
 
-disk "/" {
-    format = "%avail"
+cpu_usage {
+    format = "%usage"
 }
 
 memory {
-    format = "%used / %total"
+    format = "%used/%total"
 }
 
 tztime local {
