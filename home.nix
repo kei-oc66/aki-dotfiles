@@ -30,6 +30,9 @@
     '';
   };
 
+  xdg.configFile."i3/config".source = ./i3/config;
+  xdg.configFile."i3status/config".source = ./i3status/config;
+
   home.packages = with pkgs; [
     i3status
     ripgrep
