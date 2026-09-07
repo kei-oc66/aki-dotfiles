@@ -49,6 +49,8 @@
     ];
   };
 
+  services.journald.extraConfig = "Storage=persistent";
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

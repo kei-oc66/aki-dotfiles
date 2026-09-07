@@ -30,7 +30,7 @@
           setsid nix run "$HOME/.aki-dotfiles#unrealFHS" -- -c "cd \"$HOME/UnrealEngine\" && exec ./Engine/Binaries/Linux/UnrealEditor \"$project\"" > /tmp/unreal.log 2>&1 < /dev/null &
           disown 2>/dev/null || true
       }
-      PS1='\[\e[38;2;57;255;20m\][\[\e[0m\]\u@\h\[\e[38;2;57;255;20m\]]\[\e[0m\]\$ '
+      PS1='\[\e[38;2;57;255;20m\][\[\e[0m\]\u@\h:\w\[\e[38;2;57;255;20m\]]\[\e[0m\]\$ '
     '';
   };
 
