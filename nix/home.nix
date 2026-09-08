@@ -16,7 +16,7 @@
     enable = true;
     shellAliases = {
       e = "emacsclient -nw";
-      rebuild = "sudo nixos-rebuild switch --flake ~/.aki-dotfiles/nix#nixos-rebuild";
+      rebuild = "sudo nixos-rebuild switch --flake ~/.aki-dotfiles/nix#nixos-aki";
     };
     initExtra = builtins.readFile ../bash/extra.sh;
   };
