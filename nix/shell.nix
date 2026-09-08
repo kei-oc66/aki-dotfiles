@@ -80,12 +80,13 @@ let
 
   sdl2Env = pkgs.mkShell {
     packages = with pkgs; [
+      pkg-config
       gcc
       gdb
       clang-tools
       meson
       ninja
-      libcjson
+      cjson
       SDL2
     ];
     runScript = "bash --rcfile <(echo 'PS1=\"(sdl2-dev) \\u@\\h:\\w\\$ \"')";
