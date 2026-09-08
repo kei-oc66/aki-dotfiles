@@ -20,18 +20,6 @@
       pkgs = import nixpkgs { inherit system; };
 
       shells = import ./shell.nix { inherit pkgs; };
-
-      unrealRc = pkgs.writeText "unreal-fhs-rc" ''
-        PS1="(unreal-fhs) \u@\h:\w\$ "
-        unreal() {
-            local project="$HOME/Documents/UEProjects/OUT_OF_MIND/OUT_OF_MIND.uproject"
-            if [ -n "$1" ]; then
-                project=$(realpath "$1" 2>/dev/null)
-            fi
-            cd "$HOME/UnrealEngine"
-            ./Engine/Binaries/Linux/UnrealEditor "$project"
-        }
-      '';
     in
     {
       nixosConfigurations.nixos-aki = nixpkgs.lib.nixosSystem {

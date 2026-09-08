@@ -85,6 +85,7 @@ let
       clang-tools
       meson
       ninja
+      libcjson
       SDL2
     ];
     runScript = "bash --rcfile <(echo 'PS1=\"(sdl2-dev) \\u@\\h:\\w\\$ \"')";
