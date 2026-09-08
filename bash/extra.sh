@@ -3,7 +3,7 @@ unreal() {
     if [ -n "$1" ]; then
         project=$(realpath "$1" 2>/dev/null)
     fi
-    setsid nix run "$HOME/.aki-dotfiles#unrealFHS" -- -c "cd \"$HOME/UnrealEngine\" && exec ./Engine/Binaries/Linux/UnrealEditor \"$project\"" > /tmp/unreal.log 2>&1 < /dev/null &
+    setsid nix run "$HOME/.aki-dotfiles/nix#unrealFHS" -- -c "cd \"$HOME/UnrealEngine\" && exec ./Engine/Binaries/Linux/UnrealEditor \"$project\"" > /tmp/unreal.log 2>&1 < /dev/null &
     disown 2>/dev/null || true
 }
 

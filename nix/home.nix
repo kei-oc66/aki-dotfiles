@@ -16,6 +16,7 @@
     enable = true;
     shellAliases = {
       e = "emacsclient -nw";
+      rebuild = "sudo nixos-rebuild switch --flake ~/.aki-dotfiles/nix#nixos-rebuild";
     };
     initExtra = builtins.readFile ../bash/extra.sh;
   };
@@ -74,6 +75,8 @@
         nix-mode
         envrc
         eglot
+        corfu
+        corfu-terminal
       ];
   };
 

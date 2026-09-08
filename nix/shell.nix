@@ -77,11 +77,24 @@ let
       export PS1="(vulkan-dev) \u@\h:\w\$ "
     '';
   };
+
+  sdl2Env = pkgs.mkShell {
+    packages = with pkgs; [
+      gcc
+      gdb
+      clang-tools
+      meson
+      ninja
+      SDL2
+    ];
+    runScript = "bash --rcfile <(echo 'PS1=\"(sdl2-dev) \\u@\\h:\\w\\$ \"')";
+  };
 in
 {
   inherit unrealFHS;
   devShells = {
     unreal = unrealFHS.env;
     vulkan = vulkanEnv;
+    sdl2 = sdl2Env;
   };
 }

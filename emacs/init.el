@@ -6,6 +6,9 @@
 ;; --- Removes decorations ---
 (menu-bar-mode -1)
 
+;; --- fido mode ---
+(fido-mode 1)
+
 ;; --- ---
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
@@ -52,3 +55,15 @@
   (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
   (evil-define-key 'normal eglot-mode-map (kbd "gD") 'eglot-find-declaration))
 
+;; --- flymak ---
+(setq flymake-fringe-indicator-position 'right-fringe)
+
+;; --- corfu ---
+(require 'corfu)
+(require 'corfu-terminal)
+(global-corfu-mode)
+(unless (display-graphic-p)
+  (corfu-terminal-mode +1))
+(setq corfu-auto t
+      corfu-auto-delay 0.1
+      corfu-auto-prefix 1)

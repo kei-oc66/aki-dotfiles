@@ -72,6 +72,8 @@
     };
   };
 
+  hardware.bluetooth.enable = true;
+
   services.displayManager.ly.enable = true;
 
   systemd.targets.sleep.enable = false;
