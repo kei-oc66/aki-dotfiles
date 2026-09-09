@@ -1,0 +1,75 @@
+* {
+    background:     #000000FF;
+    background-alt: #000000FF;
+    foreground:     #FFFFFFFF;
+    border-color:   #FFFFFFFF;
+    selected:       #000000FF;
+    active:         #FFFFFFFF;
+}
+
+window {
+    background-color: @background;
+    border:           2px;
+    border-color:     @border-color;
+    border-radius:    0px;
+    padding:          10px;
+    width:            600px;
+}
+
+mainbox {
+    background-color: @background;
+    children:          [ inputbar, listview ];
+    spacing:            10px;
+}
+
+inputbar {
+    background-color: @background;
+    text-color:        @foreground;
+    border:             2px;
+    border-color:       @border-color;
+    padding:            8px;
+}
+
+entry {
+    background-color: @background;
+    text-color:         @foreground;
+    placeholder:         "Search...";
+    placeholder-color:   @foreground;
+}
+
+prompt {
+    background-color: @background;
+    text-color:         @foreground;
+}
+
+listview {
+    background-color: @background;
+    lines:              8;
+    spacing:            4px;
+    scrollbar:           false;
+    fixed-height:        false;
+}
+
+element {
+    background-color: @background;
+    text-color:         @foreground;
+    padding:             6px;
+    border:               1px;
+    border-color:         @background;
+}
+
+element selected {
+    background-color: @foreground;
+    text-color:         @selected;
+    border-color:       @border-color;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:         inherit;
+    vertical-align:      0.5;
+}
+
+element-icon {
+    size: 24px;
+}

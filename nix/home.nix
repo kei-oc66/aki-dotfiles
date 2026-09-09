@@ -82,15 +82,21 @@
       ];
   };
 
+  services.emacs = {
+    enable = true;
+    client.enable = true;
+  };
+
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;
     nix-direnv.enable = true;
   };
 
-  services.emacs = {
+  programs.rofi = {
     enable = true;
-    client.enable = true;
+    package = pkgs.rofi;
+    font = "BigBlueTerm437 Nerd Font 11";
+    theme = ../rofi/theme.rasi;
   };
-
 }
