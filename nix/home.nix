@@ -24,6 +24,8 @@
   xdg.configFile."i3/config".source = ../i3/config;
   xdg.configFile."i3status/config".source = ../i3status/config;
 
+  services.unclutter.enable = true;
+
   home.packages = with pkgs; [
     i3status
     ripgrep
