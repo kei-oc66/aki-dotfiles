@@ -13,25 +13,9 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  systemd.services.unload-mt7921e-before-shutdown = {
-    description = "Unload mt7921e before shutdown/reboot to avoid driver crash";
-    before = [
-      "shutdown.target"
-      "reboot.target"
-      "halt.target"
-    ];
-    wantedBy = [
-      "shutdown.target"
-      "reboot.target"
-      "halt.target"
-    ];
-    unitConfig.DefaultDependencies = false;
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.kmod}/bin/modprobe -r mt7921e";
-      RemainAfterExit = true;
-    };
-  };
+  boot.blacklistedKernelModules = [ "mt7921e" ];
+  boot.kernelModules = [ "rtl8xxxu" ];
+  hardware.enableRedistributableFirmware = true;
 
   networking.hostName = "nixos-aki";
   networking.networkmanager.enable = true;
@@ -45,6 +29,7 @@
     windowManager.i3.enable = true;
     videoDrivers = [
       "amdgpu"
+      "nvidia"
     ];
   };
 
@@ -74,6 +59,15 @@
   };
 
   hardware.bluetooth.enable = true;
+
+  fileSystems."/mnt/usb2" = {
+    device = "/dev/disk/by-uuid/af906910-cccb-4420-bb30-8f206055e31a";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  systemd.services.ollama.after = [ "mnt-usb2.mount" ];
+  systemd.services.ollama.wants = [ "mnt-usb2.mount" ];
 
   services.displayManager.ly.enable = true;
 

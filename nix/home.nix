@@ -14,10 +14,16 @@
 
   programs.bash = {
     enable = true;
+    sessionVariables = {
+      OLLAMA_MODELS = "/mnt/usb2/ollama-models";
+    };
     shellAliases = {
       e = "emacsclient -nw";
       rebuild = "sudo nixos-rebuild switch --flake ~/.aki-dotfiles/nix#nixos-aki";
       nvidia = "__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only";
+      perfmode = "echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
+      savemode = "echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
+      checkmode = "cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
     };
     initExtra = builtins.readFile ../bash/extra.sh;
   };
@@ -38,6 +44,7 @@
     feh
     telegram-desktop
     direnv
+    clang-tools
     (writeShellScriptBin "nixfmt-wrapper" ''
       exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
     '')
@@ -99,5 +106,13 @@
     package = pkgs.rofi;
     font = "BigBlueTerm437 Nerd Font 11";
     theme = ../rofi/theme.rasi;
+  };
+
+  services.ollama = {
+    enable = true;
+    acceleration = "cuda";
+    environmentVariables = {
+      OLLAMA_MODELS = "/mnt/usb2/ollama-models";
+    };
   };
 }

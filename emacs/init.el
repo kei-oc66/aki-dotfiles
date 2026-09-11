@@ -50,6 +50,15 @@
 ;; --- eglot ---
 (add-hook 'c-mode-hook 'eglot-ensure)
 (add-hook 'c++-mode-hook 'eglot-ensure)
+(setq eglot-autoreconnect t)
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+    '((c-mode c++-mode) . ("clangd"
+                            "--header-insertion=never"
+                            "--background-index"
+                            "--clang-tidy=false"
+                            "-j=4"))))
 
 (with-eval-after-load 'evil
   (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)

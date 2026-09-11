@@ -91,12 +91,25 @@ let
     ];
     runScript = "bash --rcfile <(echo 'PS1=\"(sdl2-dev) \\u@\\h:\\w\\$ \"')";
   };
+
+  raylibEnv = pkgs.mkShell {
+    packages = with pkgs; [
+      raylib
+      gcc
+      gdb
+      meson
+      ninja
+    ];
+    runScript = "bash --rcfile <(echo 'PS1=\"(raylib-dev) \\u@\\h:\\w\\$ \"')";
+  };
 in
 {
   inherit unrealFHS;
+
   devShells = {
     unreal = unrealFHS.env;
     vulkan = vulkanEnv;
     sdl2 = sdl2Env;
+    raylib = raylibEnv
   };
 }

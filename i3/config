@@ -1,9 +1,13 @@
 set $mod Mod1
 
+set $refresh_i3status killall -SIGUSR1 i3status
+
 for_window [class="^.*"] border pixel 4
 
+# font
 font pango:BigBlueTermPlus Nerd Font Mono 14
 
+# execs
 exec --no-startup-id dex --autostart --environment i3
 
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
@@ -16,12 +20,8 @@ exec_always --no-startup-id xrandr --output eDP --auto --output HDMI-A-0 --mode 
 
 exec --no-startup-id nm-applet
 
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym $mod+m exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
-bindsym $mod+n exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
+# keybinds
 floating_modifier $mod
 
 tiling_drag modifier titlebar
@@ -33,6 +33,11 @@ bindsym $mod+b exec firefox
 bindsym $mod+q kill
 
 bindsym $mod+d exec "rofi -modi drun,run -show drun"
+
+bindsym $mod+m exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
+bindsym $mod+n exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
 bindsym $mod+h focus left
 bindsym $mod+j focus down
@@ -54,31 +59,20 @@ bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
-# split in horizontal orientation
 bindsym $mod+y split h
-
-# split in vertical orientation
 bindsym $mod+v split v
 
-# enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
 
-# change container layout (stacked, tabbed, toggle split)
 bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 
-# toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
 
-# change focus between tiling / floating windows
 bindsym $mod+space focus mode_toggle
 
-# focus the parent container
 bindsym $mod+a focus parent
-
-# focus the child container
-#bindsym $mod+d focus child
 
 set $ws1 "1"
 set $ws2 "2"
@@ -136,29 +130,24 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 bar {
-    # Choose where the bar is displayed: top or bottom
     position bottom
 
-    # Optional: specify monitor (e.g., primary or specific output like HDMI-1)
     output primary
 
-    # Font used in the bar (Pango font syntax)
     font pango:BigBlueTermPlus Nerd Font Mono 14
 
-    # Status command handling the data shown on the right side
     status_command i3status -c ~/.config/i3status/config
     
-    # Colors configuration
     colors {
     background #000000
     statusline #ffffff
     separator  #ffffff
 
     #                  border  background text
-    focused_workspace  #ffffff #ffffff    #000000
-    active_workspace   #ffffff #ffffff    #000000
-    inactive_workspace #000000 #000000    #ffffff
-    urgent_workspace   #000000 #000000    #ffffff
+    focused_workspace  #FFFFFF #FFFFFF    #000000
+    active_workspace   #FFFFFF #FFFFFF    #000000
+    inactive_workspace #000000 #000000    #FFFFFF
+    urgent_workspace   #000000 #000000    #FFFFFF
     }
 }
 
