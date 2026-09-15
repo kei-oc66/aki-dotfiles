@@ -12,6 +12,10 @@
   };
   home.stateVersion = "26.05";
 
+  systemd.user.sessionVariables = {
+    QT_QPA_PLATFORM = "wayland;xcb";
+  };
+
   programs.bash = {
     enable = true;
     sessionVariables = {
@@ -24,17 +28,15 @@
       perfmode = "echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
       savemode = "echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
       checkmode = "cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor";
+      cleartrash = "sudo nix-collect-garbage -d";
     };
     initExtra = builtins.readFile ../bash/extra.sh;
   };
 
-  xdg.configFile."i3/config".source = ../i3/config;
-  xdg.configFile."i3status/config".source = ../i3status/config;
-
-  services.unclutter.enable = true;
+  xdg.configFile."niri/config.kdl".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/niri/config.kdl";
 
   home.packages = with pkgs; [
-    i3status
     ripgrep
     fzf
     btop
@@ -45,67 +47,49 @@
     telegram-desktop
     direnv
     clang-tools
+    krita
+    blender
+    wiremix
+    kitty
+    waybar
+    fuzzel
+    swaylock
+    librewolf
+    xwayland-satellite
     (writeShellScriptBin "nixfmt-wrapper" ''
       exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
     '')
   ];
 
-  programs.alacritty = {
-    enable = true;
-    settings = {
-      font = {
-        normal.family = "BigBlueTerm437 Nerd Font";
-        size = 12;
-      };
-      colors = {
-        primary = {
-          background = "#000000";
-          foreground = "#FFFFFF";
-        };
-      };
-      window.opacity = 1.0;
-    };
-  };
-
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-nox;
+    package = pkgs.emacs-pgtk;
     extraPackages =
       epkgs: with epkgs; [
+        doom-themes
+        doom-modeline
         evil
         evil-collection
-        which-key
         magit
-        standard-themes
-        base16-theme
         nerd-icons
-        counsel
-        ivy
+        vertico
         rainbow-delimiters
         nix-mode
         envrc
         eglot
         corfu
-        corfu-terminal
+        meson-mode
+        persp-mode
+        consult
+        orderless
+        marginalia
       ];
-  };
-
-  services.emacs = {
-    enable = true;
-    client.enable = true;
   };
 
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;
     nix-direnv.enable = true;
-  };
-
-  programs.rofi = {
-    enable = true;
-    package = pkgs.rofi;
-    font = "BigBlueTerm437 Nerd Font 11";
-    theme = ../rofi/theme.rasi;
   };
 
   services.ollama = {

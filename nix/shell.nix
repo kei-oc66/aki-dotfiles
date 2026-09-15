@@ -110,6 +110,6 @@ in
     unreal = unrealFHS.env;
     vulkan = vulkanEnv;
     sdl2 = sdl2Env;
-    raylib = raylibEnv
+    raylib = raylibEnv;
   };
 }
