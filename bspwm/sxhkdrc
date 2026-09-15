@@ -1,32 +1,44 @@
-super + Return
+alt + t
     kitty
 
-super + d
+alt + b
+    liberwolf
+
+alt + e
+    emacs
+
+alt + d
     rofi -show drun
 
-super + shift + e
+alt + shift + e
     bspc quit
 
-super + q
+alt + q
     bspc node -c
 
-super + f
+alt + f
     bspc node -t ~fullscreen
 
-super + t
+alt + shift + t
     bspc node -t tiled
 
-super + shift + space
+alt + space
     bspc node -t floating
 
-super + {_,shift + }{h,j,k,l}
+alt + {_,shift + }{h,j,k,l}
     bspc node -{f,s} {west,south,north,east}
 
-super + {1-9}
+alt + {1-9}
     bspc desktop -f '^{1-9}'
 
-super + shift + {1-9}
+alt + shift + {1-9}
     bspc node -d '^{1-9}'
 
-super + alt + {h,j,k,l}
+alt + super + {h,j,k,l}
     bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+super + Escape
+      pkill -USR1 sxhkd
+
+alt + shift + r
+    bspc wm -r

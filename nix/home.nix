@@ -30,12 +30,14 @@
   };
 
   home.file.".config/bspwm/bspwmrc" = {
-    source = ../bspwm/bspwmrc;
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/bspwm/bspwmrc";
     executable = true;
   };
 
-  home.file.".config/sxhkd/sxhkdrc".source = ../bspwm/sxhkdrc;
-  home.file.".config/polybar/config.ini".source = ../polybar/config.ini;
+  home.file.".config/sxhkd/sxhkdrc".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/bspwm/sxhkdrc";
+  home.file.".config/polybar/config.ini".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/polybar/config.ini";
 
   home.packages = with pkgs; [
     ripgrep
