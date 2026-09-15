@@ -1,0 +1,32 @@
+super + Return
+    kitty
+
+super + d
+    rofi -show drun
+
+super + shift + e
+    bspc quit
+
+super + q
+    bspc node -c
+
+super + f
+    bspc node -t ~fullscreen
+
+super + t
+    bspc node -t tiled
+
+super + shift + space
+    bspc node -t floating
+
+super + {_,shift + }{h,j,k,l}
+    bspc node -{f,s} {west,south,north,east}
+
+super + {1-9}
+    bspc desktop -f '^{1-9}'
+
+super + shift + {1-9}
+    bspc node -d '^{1-9}'
+
+super + alt + {h,j,k,l}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}

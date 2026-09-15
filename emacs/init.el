@@ -15,7 +15,7 @@
 
 ;; --- Theme Configuration ---
 (require 'doom-themes)
-(load-theme 'doom-one t)
+(load-theme 'doom-acario-dark t)
 (require 'doom-modeline)
 (doom-modeline-mode 1)
 

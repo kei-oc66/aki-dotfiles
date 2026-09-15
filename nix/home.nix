@@ -12,10 +12,6 @@
   };
   home.stateVersion = "26.05";
 
-  systemd.user.sessionVariables = {
-    QT_QPA_PLATFORM = "wayland;xcb";
-  };
-
   programs.bash = {
     enable = true;
     sessionVariables = {
@@ -33,8 +29,12 @@
     initExtra = builtins.readFile ../bash/extra.sh;
   };
 
-  xdg.configFile."niri/config.kdl".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/niri/config.kdl";
+   home.file.".config/bspwm/bspwmrc" = {
+    source = ../bspwm/bspwmrc;
+    executable = true;
+   };
+
+  home.file.".config/sxhkd/sxhkdrc".source = ../bspwm/sxhkdrc;
 
   home.packages = with pkgs; [
     ripgrep
@@ -43,19 +43,20 @@
     alsa-utils
     fastfetch
     tmux
-    feh
     telegram-desktop
     direnv
+    feh
+    rofi
+    polybar
     clang-tools
     krita
     blender
     wiremix
     kitty
-    waybar
     fuzzel
     swaylock
     librewolf
-    xwayland-satellite
+    mpd-mpris
     (writeShellScriptBin "nixfmt-wrapper" ''
       exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
     '')
@@ -63,7 +64,7 @@
 
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-pgtk;
+    package = pkgs.emacs-gtk;
     extraPackages =
       epkgs: with epkgs; [
         doom-themes
@@ -97,6 +98,17 @@
     acceleration = "cuda";
     environmentVariables = {
       OLLAMA_MODELS = "/mnt/usb2/ollama-models";
+    };
+  };
+
+  programs.kitty = {
+    enable = true;
+    settings = {
+      hide_window_decorations = "yes";
+
+      font_family = "ProFont IIx Nerd Font Mono";
+
+      font_size = "16.0";
     };
   };
 }

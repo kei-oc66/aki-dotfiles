@@ -26,13 +26,12 @@
     enable = true;
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
+    windowManager.bspwm.enable = true;
     videoDrivers = [
       "amdgpu"
       "nvidia"
     ];
   };
-
-  programs.niri.enable = true;
 
   services.journald.extraConfig = "Storage=persistent";
 
