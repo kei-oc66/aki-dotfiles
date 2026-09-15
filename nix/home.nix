@@ -29,12 +29,13 @@
     initExtra = builtins.readFile ../bash/extra.sh;
   };
 
-   home.file.".config/bspwm/bspwmrc" = {
+  home.file.".config/bspwm/bspwmrc" = {
     source = ../bspwm/bspwmrc;
     executable = true;
-   };
+  };
 
   home.file.".config/sxhkd/sxhkdrc".source = ../bspwm/sxhkdrc;
+  home.file.".config/polybar/config.ini".source = ../polybar/config.ini;
 
   home.packages = with pkgs; [
     ripgrep
