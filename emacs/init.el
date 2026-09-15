@@ -94,10 +94,10 @@
         (add-hook 'before-save-hook #'nix-format-buffer nil t)))
 (setq nix-nixfmt-bin "nixfmt-wrapper")
 
-;; --- envrc ---
+;; --- Envrc ---
 (envrc-global-mode +1)
 
-;; --- eglot ---
+;; --- Eglot ---
 (add-hook 'c-mode-hook 'eglot-ensure)
 (add-hook 'c++-mode-hook 'eglot-ensure)
 (setq eglot-autoreconnect t)
@@ -114,7 +114,7 @@
   (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
   (evil-define-key 'normal eglot-mode-map (kbd "gD") 'eglot-find-declaration))
 
-;; --- flymake ---
+;; --- Flymake ---
 (setq flymake-fringe-indicator-position nil)
 
 (custom-set-faces
@@ -122,12 +122,20 @@
  '(flymake-warning ((t (:background "#3a3414" :underline t))))
  '(flymake-note ((t (:background "#142a3a" :underline t)))))
 
-;; --- corfu ---
+;; --- Corfu ---
 (require 'corfu)
 (global-corfu-mode 1)
 (setq corfu-auto t
       corfu-auto-delay 0.1
       corfu-auto-prefix 1)
 
-;; --- meson ---
+;; --- Meson ---
 (require 'meson-mode)
+
+;; --- Haskell ---
+(require 'haskell-mode)
+(add-hook 'haskell-mode-hook #'eglot-ensure)
+
+(add-hook 'haskell-mode-hook
+          (lambda ()
+            (add-hook 'before-save-hook #'eglot-format-buffer nil t)))

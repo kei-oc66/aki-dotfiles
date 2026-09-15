@@ -26,7 +26,6 @@
     enable = true;
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
-    windowManager.bspwm.enable = true;
     videoDrivers = [
       "amdgpu"
       "nvidia"
@@ -75,6 +74,8 @@
   systemd.services.ollama.after = [ "mnt-usb2.mount" ];
   systemd.services.ollama.wants = [ "mnt-usb2.mount" ];
 
+  services.xserver.windowManager.xmonad.enable = true;
+  services.xserver.desktopManager.xterm.enable = false;
   services.displayManager.ly.enable = true;
 
   systemd.targets.sleep.enable = false;

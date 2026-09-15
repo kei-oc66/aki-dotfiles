@@ -29,15 +29,13 @@
     initExtra = builtins.readFile ../bash/extra.sh;
   };
 
-  home.file.".config/bspwm/bspwmrc" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/bspwm/bspwmrc";
-    executable = true;
-  };
+  xsession.enable = true;
 
-  home.file.".config/sxhkd/sxhkdrc".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/bspwm/sxhkdrc";
-  home.file.".config/polybar/config.ini".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/polybar/config.ini";
+  xsession.windowManager.xmonad = {
+    enable = true;
+    enableContribAndExtras = true;
+    config = ../xmonad/xmonad.hs;
+  };
 
   home.packages = with pkgs; [
     ripgrep
@@ -50,16 +48,15 @@
     direnv
     feh
     rofi
-    polybar
     clang-tools
     krita
     blender
     wiremix
     kitty
-    fuzzel
-    swaylock
     librewolf
-    mpd-mpris
+    haskell-language-server
+    ormolu
+    ghc
     (writeShellScriptBin "nixfmt-wrapper" ''
       exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
     '')
@@ -87,6 +84,7 @@
         consult
         orderless
         marginalia
+        haskell-mode
       ];
   };
 
