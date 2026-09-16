@@ -1,0 +1,20 @@
+epkgs: with epkgs; [
+  doom-themes
+  doom-modeline
+  evil
+  evil-collection
+  magit
+  nerd-icons
+  vertico
+  rainbow-delimiters
+  nix-mode
+  envrc
+  eglot
+  corfu
+  meson-mode
+  persp-mode
+  consult
+  orderless
+  marginalia
+  haskell-mode
+]

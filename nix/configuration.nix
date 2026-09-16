@@ -30,9 +30,13 @@
       "amdgpu"
       "nvidia"
     ];
+    windowManager.xmonad.enable = true;
+    desktopManager.xterm.enable = false;
   };
 
   services.journald.extraConfig = "Storage=persistent";
+  services.displayManager.ly.enable = true;
+  services.asusd.enable = true;
 
   hardware.graphics = {
     enable = true;
@@ -63,8 +67,6 @@
     };
   };
 
-  # hardware.bluetooth.enable = true;
-
   fileSystems."/mnt/usb2" = {
     device = "/dev/disk/by-uuid/af906910-cccb-4420-bb30-8f206055e31a";
     fsType = "ext4";
@@ -74,11 +76,6 @@
   systemd.services.ollama.after = [ "mnt-usb2.mount" ];
   systemd.services.ollama.wants = [ "mnt-usb2.mount" ];
 
-  services.xserver.windowManager.xmonad.enable = true;
-  services.xserver.desktopManager.xterm.enable = false;
-  services.displayManager.ly.enable = true;
-  services.asusd.enable = true;
-
   users.users.aki = {
     isNormalUser = true;
     extraGroups = [
@@ -86,17 +83,11 @@
       "networkmanager"
     ];
     shell = pkgs.bash;
-    packages = with pkgs; [
-      tree
-    ];
   };
 
   programs.bash.enable = true;
 
   environment.systemPackages = with pkgs; [
-    vim
-    wget
-    git
     pciutils
     asusctl
     lm_sensors

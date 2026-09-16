@@ -10,6 +10,7 @@
       email = "119925169+kei-oc66@users.noreply.github.com";
     };
   };
+
   home.stateVersion = "26.05";
 
   programs.bash = {
@@ -28,55 +29,12 @@
     config = ../xmonad/xmonad.hs;
   };
 
-  home.packages = with pkgs; [
-    ripgrep
-    fzf
-    btop
-    alsa-utils
-    fastfetch
-    tmux
-    telegram-desktop
-    direnv
-    feh
-    rofi
-    clang-tools
-    krita
-    blender
-    wiremix
-    kitty
-    librewolf
-    haskell-language-server
-    ormolu
-    ghc
-    (writeShellScriptBin "nixfmt-wrapper" ''
-      exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
-    '')
-  ];
+  home.packages = import ./packages.nix { inherit pkgs; };
 
   programs.emacs = {
     enable = true;
     package = pkgs.emacs-gtk;
-    extraPackages =
-      epkgs: with epkgs; [
-        doom-themes
-        doom-modeline
-        evil
-        evil-collection
-        magit
-        nerd-icons
-        vertico
-        rainbow-delimiters
-        nix-mode
-        envrc
-        eglot
-        corfu
-        meson-mode
-        persp-mode
-        consult
-        orderless
-        marginalia
-        haskell-mode
-      ];
+    extraPackages = import ../emacs/emacs-pkgs.nix;
   };
 
   programs.direnv = {
