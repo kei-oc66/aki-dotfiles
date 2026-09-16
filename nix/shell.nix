@@ -96,6 +96,7 @@ let
 
   raylibEnv = pkgs.mkShell {
     packages = with pkgs; [
+      pkg-config
       raylib
       gcc
       gdb

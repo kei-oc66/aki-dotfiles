@@ -3,19 +3,15 @@
 (setq user-emacs-directory (expand-file-name "~/.cache/emacs/"))
 (setq inhibit-startup-screen t)
 
-;; --- Font Configuration ---
-(set-face-attribute 'default nil
-                     :font "ProFont IIx Nerd Font Mono"
-                     :height 150)
-;; --- Transparency ---
+; --- Transparency ---
 (set-frame-parameter (selected-frame) 'alpha '(85 . 85))
 (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
-;; --- Remove all GUI decorations ---
-(menu-bar-mode -1)
-(tool-bar-mode -1)
+;;; Remove GUI decorations globally
+(push '(vertical-scroll-bars . nil) default-frame-alist)
+(push '(menu-bar-lines . 0) default-frame-alist)
 (scroll-bar-mode -1)
-(setq default-frame-alist '((undecorated . t)))
+(add-to-list 'default-frame-alist '((undecorated . t)))
 
 (setq ring-bell-function 'ignore)
 (setq visible-bell nil)
@@ -28,6 +24,7 @@
 (display-time-mode 1)
 (display-battery-mode 1)
 
+(set-face-attribute 'default nil :family "ProFont IIx Nerd Font Mono" :height 150)
 ;; --- fido mode ---
 (fido-mode 1)
 
@@ -49,21 +46,6 @@
 ;; --- Vertico ---
 (require 'vertico)
 (vertico-mode 1)
-
-;; --- Workspace ---
-(require 'persp-mode)
-(persp-mode +1)
-
-(define-prefix-command 'my-workspace-map)
-(global-set-key (kbd "C-c w") 'my-workspace-map)
-
-;; Bind actions under the C-c w prefix
-(define-key my-workspace-map (kbd "c") 'persp-switch)     ;; Create / switch to a workspace
-(define-key my-workspace-map (kbd "s") 'persp-switch)     ;; Switch workspace
-(define-key my-workspace-map (kbd "k") 'persp-kill)       ;; Delete/kill a workspace
-(define-key my-workspace-map (kbd "n") 'persp-next)       ;; Go to next workspace
-(define-key my-workspace-map (kbd "p") 'persp-prev)       ;; Go to previous workspace
-(define-key my-workspace-map (kbd "r") 'persp-rename)     ;; Rename current workspace
 
 ;; --- marginalia
 (require 'marginalia)

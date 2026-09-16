@@ -12,7 +12,6 @@ epkgs: with epkgs; [
   eglot
   corfu
   meson-mode
-  persp-mode
   consult
   orderless
   marginalia

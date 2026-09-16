@@ -37,6 +37,10 @@
     extraPackages = import ../emacs/emacs-pkgs.nix;
   };
 
+  services.emacs = {
+	enable = true;
+};
+
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;

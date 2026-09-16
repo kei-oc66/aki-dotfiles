@@ -38,7 +38,7 @@ myKeys =
     ("M-t", spawn myTerminal),
     ("M-b", spawn "librewolf"),
     ("M-f", sendMessage (Toggle "Full")),
-    ("M-e", spawn "emacs"),
+    ("M-e", spawn "emacsclient -c"),
     ("M-h", windows W.focusUp),
     ("M-l", windows W.focusDown),
     ("M-S-h", windows W.swapUp),
