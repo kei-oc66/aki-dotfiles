@@ -63,7 +63,7 @@
     };
   };
 
-  hardware.bluetooth.enable = true;
+  # hardware.bluetooth.enable = true;
 
   fileSystems."/mnt/usb2" = {
     device = "/dev/disk/by-uuid/af906910-cccb-4420-bb30-8f206055e31a";
@@ -77,17 +77,7 @@
   services.xserver.windowManager.xmonad.enable = true;
   services.xserver.desktopManager.xterm.enable = false;
   services.displayManager.ly.enable = true;
-
-  systemd.targets.sleep.enable = false;
-  systemd.targets.suspend.enable = false;
-  systemd.targets.hibernate.enable = false;
-  systemd.targets.hybrid-sleep.enable = false;
-
-  services.logind.settings.Login = {
-    HandleLidSwitch = "ignore";
-    HandleLidSwitchExternalPower = "ignore";
-    IdleAction = "ignore";
-  };
+  services.asusd.enable = true;
 
   users.users.aki = {
     isNormalUser = true;
@@ -108,6 +98,9 @@
     wget
     git
     pciutils
+    asusctl
+    lm_sensors
+    stress-ng
   ];
 
   fonts.packages = with pkgs; [

@@ -7,4 +7,27 @@ unreal() {
     disown 2>/dev/null || true
 }
 
+gomode() {
+    case "$1" in
+      perf|performance)
+        asusctl profile set Performance
+        echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Performance (EC + governor)"
+        ;;
+      balanced)
+        asusctl profile set Balanced
+        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Balanced (EC + governor)"
+        ;;
+      quiet|save|powersave)
+        asusctl profile set Quiet
+        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Quiet/Powersave (EC + governor)"
+        ;;
+      *)
+        echo "Usage: gomode [perf|balanced|quiet]"
+        ;;
+    esac
+}
+
 PS1='\[\e[38;2;57;255;20m\][\[\e[0m\]\u@\h:\w\[\e[38;2;57;255;20m\]]\[\e[0m\]\$ '

@@ -33,7 +33,13 @@ myKeys =
     ("M-t", spawn myTerminal),
     ("M-b", spawn "librewolf"),
     ("M-f", sendMessage (Toggle "Full")),
-    ("M-e", spawn "emacs")
+    ("M-e", spawn "emacs"),
+    ("M-h", windows W.focusUp),
+    ("M-l", windows W.focusDown),
+    ("M-S-h", windows W.swapUp),
+    ("M-S-l", windows W.swapDown),
+    ("M-j", sendMessage Shrink),
+    ("M-k", sendMessage Expand)
   ]
 
 main :: IO ()
