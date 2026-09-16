@@ -43,6 +43,11 @@
     nix-direnv.enable = true;
   };
 
+  programs.kitty = {
+    enable = true;
+    settings = import ../kitty/kitty-cfg.nix;
+  };
+
   services.ollama = {
     enable = true;
     acceleration = "cuda";
@@ -51,14 +56,4 @@
     };
   };
 
-  programs.kitty = {
-    enable = true;
-    settings = {
-      hide_window_decorations = "yes";
-
-      font_family = "ProFont IIx Nerd Font Mono";
-
-      font_size = "16.0";
-    };
-  };
 }
