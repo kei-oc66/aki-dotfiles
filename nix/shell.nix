@@ -89,7 +89,9 @@ let
       cjson
       SDL2
     ];
-    runScript = "bash --rcfile <(echo 'PS1=\"(sdl2-dev) \\u@\\h:\\w\\$ \"')";
+    shellHook = ''
+      export PS1="(sdl2-dev) \u@\h:\w\$ "
+    '';
   };
 
   raylibEnv = pkgs.mkShell {
@@ -100,7 +102,9 @@ let
       meson
       ninja
     ];
-    runScript = "bash --rcfile <(echo 'PS1=\"(raylib-dev) \\u@\\h:\\w\\$ \"')";
+    shellHook = ''
+      export PS1="(raylib-dev) \u@\h:\w\$ "
+    '';
   };
 in
 {

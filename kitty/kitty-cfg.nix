@@ -3,7 +3,6 @@
   font_family = "ProFont IIx Nerd Font Mono";
   font_size = "16.0";
 
-  # kill the bell sound and visual flash
   enable_audio_bell = "no";
   visual_bell_duration = "0.0";
 
@@ -22,7 +21,7 @@
   tab_bar_edge = "bottom";
 
   # window opacity (nice for a WM setup like xmonad)
-  background_opacity = "0.95";
+  background_opacity = "0.85";
   dynamic_background_opacity = "yes";
 
   # url handling
@@ -39,4 +38,28 @@
 
   # confirm before closing a window with running processes
   confirm_os_window_close = "0";
+
+  # doom-acario-dark colors
+  foreground = "#CEDBE5";
+  background = "#0D0E16";
+  selection_foreground = "#CEDBE5";
+  selection_background = "#0C213E";
+  cursor = "#D85F00";
+
+  color0 = "#0F1019";
+  color8 = "#464A56";
+  color1 = "#D83441";
+  color9 = "#D83441";
+  color2 = "#79D836";
+  color10 = "#79D836";
+  color3 = "#D8B941";
+  color11 = "#D8B941";
+  color4 = "#3679D8";
+  color12 = "#3679D8";
+  color5 = "#8041D8";
+  color13 = "#AB11D8";
+  color6 = "#36D8BD";
+  color14 = "#36D8BD";
+  color7 = "#B2B2B2";
+  color15 = "#D0D0D0";
 }

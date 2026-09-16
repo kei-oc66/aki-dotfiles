@@ -8,7 +8,6 @@ with pkgs;
   ripgrep
   fzf
   btop
-  alsa-utils
   fastfetch
   tmux
   telegram-desktop
@@ -23,6 +22,11 @@ with pkgs;
   haskell-language-server
   ormolu
   ghc
+  sxiv
+  yazi
+  mupdf
+  vlc
+  betterlockscreen
   (writeShellScriptBin "nixfmt-wrapper" ''
     exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
   '')

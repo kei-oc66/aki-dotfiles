@@ -1,0 +1,19 @@
+[[manager.prepend_keymap]]
+on = [ "g", "d" ]
+run = "cd ~/Downloads"
+desc = "Go to Downloads"
+
+[[manager.prepend_keymap]]
+on = [ "g", "h" ]
+run = "cd ~"
+desc = "Go to Home"
+
+[[manager.prepend_keymap]]
+on = [ "K" ]
+run = "seek -5"
+desc = "Seek up 5 lines"
+
+[[manager.prepend_keymap]]
+on = [ "J" ]
+run = "seek 5"
+desc = "Seek down 5 lines"

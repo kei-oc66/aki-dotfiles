@@ -1,8 +1,11 @@
+import Data.Map qualified as M
+import Data.Monoid (mconcat)
 import XMonad
 import XMonad.Hooks.EwmhDesktops (ewmh, ewmhFullscreen)
 import XMonad.Hooks.ManageDocks (avoidStruts, docks)
-import XMonad.Hooks.StatusBar
-import XMonad.Hooks.StatusBar.PP
+import XMonad.Hooks.ManageHelpers (doRectFloat, isDialog)
+import XMonad.Layout.NoBorders
+import XMonad.Layout.Spacing
 import XMonad.Layout.ToggleLayouts (ToggleLayout (Toggle), toggleLayouts)
 import XMonad.StackSet qualified as W
 import XMonad.Util.EZConfig (additionalKeysP)
@@ -18,8 +21,10 @@ myBorderWidth :: Dimension
 myBorderWidth = 2
 
 myNormalBorderColor, myFocusedBorderColor :: String
-myNormalBorderColor = "#444444"
-myFocusedBorderColor = "#88c0d0"
+myNormalBorderColor = "#464A56"
+myFocusedBorderColor = "#D85F00"
+
+mySpacing = spacingWithEdge 6
 
 myWorkspaces :: [String]
 myWorkspaces = ["1", "2", "3", "4", "5", "6"]
@@ -39,8 +44,31 @@ myKeys =
     ("M-S-h", windows W.swapUp),
     ("M-S-l", windows W.swapDown),
     ("M-j", sendMessage Shrink),
-    ("M-k", sendMessage Expand)
+    ("M-k", sendMessage Expand),
+    ("M-a", spawn "kitty --class wiremix-float -e wiremix"),
+    ("M-S-b", spawn "kitty --class btop-float -e btop"),
+    ("M-r", spawn "kitty --class yazi-float -e yazi"),
+    ("M-C-l", spawn "xset dpms force off && betterlockscreen --lock blur"),
+    ( "M-S-f",
+      withFocused $ \w -> do
+        floats <- gets (W.floating . windowset)
+        if M.member w floats
+          then withFocused $ windows . W.sink
+          else withFocused $ \w' -> windows (W.float w' (W.RationalRect 0.1 0.1 0.8 0.8))
+    )
   ]
+
+myManageHook :: ManageHook
+myManageHook =
+  composeAll
+    [ className =? "Rofi" --> doFloat,
+      className =? "wiremix-float" --> doRectFloat (W.RationalRect 0.75 0.2 0.2 0.5),
+      className =? "btop-float" --> doRectFloat (W.RationalRect 0.2 0.1 0.6 0.8),
+      className =? "yazi-float" --> doRectFloat (W.RationalRect 0.2 0.1 0.6 0.8),
+      className =? "Sxiv" --> doFloat,
+      title =? "Picture-in-Picture" --> doFloat,
+      isDialog --> doFloat
+    ]
 
 main :: IO ()
 main =
@@ -58,7 +86,8 @@ myConfig =
       normalBorderColor = myNormalBorderColor,
       focusedBorderColor = myFocusedBorderColor,
       workspaces = myWorkspaces,
-      layoutHook = avoidStruts $ toggleLayouts Full $ layoutHook def,
+      layoutHook = avoidStruts $ toggleLayouts Full $ smartBorders $ mySpacing $ layoutHook def,
+      manageHook = myManageHook <+> manageHook def,
       startupHook = spawn "feh --bg-fill ~/Pictures/wallpapers/wall.png"
     }
     `additionalKeysP` myKeys

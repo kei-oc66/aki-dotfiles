@@ -56,4 +56,20 @@
     };
   };
 
+  services.picom = {
+    enable = true;
+    backend = "glx";
+    vSync = true;
+    settings = {
+      corner-radius = 8;
+      shadow = true;
+      shadow-opacity = 0.5;
+    };
+  };
+
+  xdg.configFile."yazi" = {
+    source = ../yazi;
+    recursive = true;
+  };
+
 }

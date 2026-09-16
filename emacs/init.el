@@ -7,17 +7,26 @@
 (set-face-attribute 'default nil
                      :font "ProFont IIx Nerd Font Mono"
                      :height 150)
+;; --- Transparency ---
+(set-frame-parameter (selected-frame) 'alpha '(85 . 85))
+(add-to-list 'default-frame-alist '(alpha . (85 . 85)))
+
 ;; --- Remove all GUI decorations ---
 (menu-bar-mode -1)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
 (setq default-frame-alist '((undecorated . t)))
 
+(setq ring-bell-function 'ignore)
+(setq visible-bell nil)
+
 ;; --- Theme Configuration ---
 (require 'doom-themes)
 (load-theme 'doom-acario-dark t)
 (require 'doom-modeline)
 (doom-modeline-mode 1)
+(display-time-mode 1)
+(display-battery-mode 1)
 
 ;; --- fido mode ---
 (fido-mode 1)
