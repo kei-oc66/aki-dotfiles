@@ -8,10 +8,10 @@
 (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
 ;;; Remove GUI decorations globally
-(push '(vertical-scroll-bars . nil) default-frame-alist)
-(push '(menu-bar-lines . 0) default-frame-alist)
+(tool-bar-mode -1)
+(menu-bar-mode -1)
 (scroll-bar-mode -1)
-(add-to-list 'default-frame-alist '((undecorated . t)))
+(add-to-list 'default-frame-alist '(undecorated . t))
 
 (setq ring-bell-function 'ignore)
 (setq visible-bell nil)
@@ -25,8 +25,19 @@
 (display-battery-mode 1)
 
 (set-face-attribute 'default nil :family "ProFont IIx Nerd Font Mono" :height 150)
+
 ;; --- fido mode ---
 (fido-mode 1)
+
+;; --- compile ---
+(setq project-vc-extra-root-markers '("meson.build"))
+(setq compile-command "meson compile -C out/build")
+(setq prjectile-project-compilation-cmd "meson compile -C out/build")
+
+
+(global-set-key (kbd "C-c c") #'project-compile)
+(global-set-key (kbd "C-c r") #'recompile)
+(global-set-key (kbd "C-c s") #'shell-command)
 
 ;; --- Line numbers ---
 (setq display-line-numbers-type 'relative)
@@ -53,7 +64,7 @@
 
 ;; --- Orderless ---
 (require 'orderless)
-(setq completion-styless '(orderless basic)
+(setq completion-styles '(orderless basic)
       completion-category-defaults nil
       completion-category-overrides '((file(styles partial-completion)))
       )
@@ -99,7 +110,7 @@
                            "--header-insertion=never"
                            "--background-index"
                            "--clang-tidy=false"
-                           "-j=4"))))
+                           "-j=2"))))
 
 (with-eval-after-load 'evil
   (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
@@ -109,9 +120,9 @@
 (setq flymake-fringe-indicator-position nil)
 
 (custom-set-faces
- '(flymake-error ((t (:background "#3a1414" :underline t))))
- '(flymake-warning ((t (:background "#3a3414" :underline t))))
- '(flymake-note ((t (:background "#142a3a" :underline t)))))
+ '(flymake-error ((t (:underline (:style wave :color "red")))))
+ '(flymake-warning ((t (:underline (:style wave :color "orange")))))
+ '(flymake-note ((t (:underline (:style wave :color "cayan"))))))
 
 ;; --- Corfu ---
 (require 'corfu)
@@ -130,3 +141,8 @@
 (add-hook 'haskell-mode-hook
           (lambda ()
             (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
+
+;; --- Eat terminal ---
+(require 'eat)
+(add-hook 'eshell-load-hook #'eat-eshell-mode)
+

@@ -30,4 +30,12 @@ gomode() {
     esac
 }
 
-PS1='\[\e[38;2;57;255;20m\][\[\e[0m\]\u@\h:\w\[\e[38;2;57;255;20m\]]\[\e[0m\]\$ '
+__devshell_ps1() {
+    local base='\[\e[38;2;10;40;120m\][\[\e[38;5;51m\]\u%pill:\w\[\e[38;2;10;40;120m\]]\[\e[0m\]\$ '
+  if [ -n "$DEVSHELL_NAME" ]; then
+    PS1="(\[\e[1;36m\]$DEVSHELL_NAME\[\e[0m\]) $base"
+  else
+    PS1="$base"
+  fi
+}
+PROMPT_COMMAND="__devshell_ps1${PROMPT_COMMAND:+;$PROMPT_COMMAND}"

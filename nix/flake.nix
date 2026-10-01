@@ -6,10 +6,15 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    spotatui = {
+      url = "github:LargeModGames/spotatui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs-esp-dev.url = "github:mirrexagon/nixpkgs-esp-dev";
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       home-manager,
@@ -30,6 +35,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.aki = import ./home.nix;
               backupFileExtension = "backup";
             };
@@ -37,7 +43,9 @@
         ];
       };
 
-      devShells.${system} = shells.devShells;
+      devShells.${system} = shells.devShells // {
+        esp32 = inputs.nixpkgs-esp-dev.devShells.${system}.esp32-idf;
+      };
       packages.${system}.unrealFHS = shells.unrealFHS;
     };
 }

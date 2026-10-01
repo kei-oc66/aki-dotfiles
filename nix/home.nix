@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   home.username = "aki";
@@ -29,7 +34,7 @@
     config = ../xmonad/xmonad.hs;
   };
 
-  home.packages = import ./packages.nix { inherit pkgs; };
+  home.packages = import ./packages.nix { inherit pkgs inputs; };
 
   programs.emacs = {
     enable = true;
@@ -37,9 +42,12 @@
     extraPackages = import ../emacs/emacs-pkgs.nix;
   };
 
+  services.emacs.startWithUserSession = "graphical";
+
   services.emacs = {
-	enable = true;
-};
+    enable = true;
+    client.enable = true;
+  };
 
   programs.direnv = {
     enable = true;
@@ -50,6 +58,7 @@
   programs.kitty = {
     enable = true;
     settings = import ../kitty/kitty-cfg.nix;
+    keybindings = import ../kitty/kitty-keybinds.nix;
   };
 
   services.ollama = {

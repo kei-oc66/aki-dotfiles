@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 with pkgs;
 [
@@ -27,7 +27,15 @@ with pkgs;
   mupdf
   vlc
   betterlockscreen
+  yt-dlp
+  ani-cli
+  mpv
+  inputs.spotatui.packages.${pkgs.stdenv.hostPlatform.system}.default
   (writeShellScriptBin "nixfmt-wrapper" ''
     exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
   '')
+  nautilus
+  globe-cli
+  libreoffice
+  firefox
 ]

@@ -16,4 +16,6 @@ epkgs: with epkgs; [
   orderless
   marginalia
   haskell-mode
+  beacon
+  eat
 ]

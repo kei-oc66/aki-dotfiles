@@ -4,9 +4,12 @@ import XMonad
 import XMonad.Hooks.EwmhDesktops (ewmh, ewmhFullscreen)
 import XMonad.Hooks.ManageDocks (avoidStruts, docks)
 import XMonad.Hooks.ManageHelpers (doRectFloat, isDialog)
+import XMonad.Layout.MultiToggle
+import XMonad.Layout.MultiToggle.Instances (StdTransformers (MIRROR))
 import XMonad.Layout.NoBorders
 import XMonad.Layout.Spacing
-import XMonad.Layout.ToggleLayouts (ToggleLayout (Toggle), toggleLayouts)
+import XMonad.Layout.ToggleLayouts (ToggleLayout, toggleLayouts)
+import XMonad.Layout.ToggleLayouts qualified as TL
 import XMonad.StackSet qualified as W
 import XMonad.Util.EZConfig (additionalKeysP)
 import XMonad.Util.Run (spawnPipe)
@@ -26,6 +29,8 @@ myFocusedBorderColor = "#D85F00"
 
 mySpacing = spacingWithEdge 6
 
+mLayout = mkToggle (single MIRROR) (Tall 1 (3 / 100) (1 / 2) ||| Full)
+
 myWorkspaces :: [String]
 myWorkspaces = ["1", "2", "3", "4", "5", "6"]
 
@@ -37,7 +42,7 @@ myKeys =
     ("M-S-c", spawn "xmonad --recompile && xmonad --restart"),
     ("M-t", spawn myTerminal),
     ("M-b", spawn "librewolf"),
-    ("M-f", sendMessage (Toggle "Full")),
+    ("M-f", sendMessage (TL.Toggle "Full")),
     ("M-e", spawn "emacsclient -c"),
     ("M-h", windows W.focusUp),
     ("M-l", windows W.focusDown),

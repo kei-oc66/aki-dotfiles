@@ -74,7 +74,7 @@ let
     ];
     shellHook = ''
       export VK_LAYER_PATH="${pkgs.vulkan-validation-layers}/share/vulkan/explicit_layer.d"
-      export PS1="(vulkan-dev) \u@\h:\w\$ "
+      export DEVSHELL_NAME="vulkan-dev"
     '';
   };
 
@@ -90,7 +90,7 @@ let
       SDL2
     ];
     shellHook = ''
-      export PS1="(sdl2-dev) \u@\h:\w\$ "
+      export DEVSHELL_NAME="sdl2-dev"
     '';
   };
 
@@ -104,7 +104,7 @@ let
       ninja
     ];
     shellHook = ''
-      export PS1="(raylib-dev) \u@\h:\w\$ "
+      export DEVSHELL_NAME="raylib-dev"
     '';
   };
 in

@@ -39,6 +39,9 @@
   # confirm before closing a window with running processes
   confirm_os_window_close = "0";
 
+  # split
+  enabled_layouts = "splits,stack";
+
   # doom-acario-dark colors
   foreground = "#CEDBE5";
   background = "#0D0E16";
