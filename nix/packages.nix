@@ -38,4 +38,8 @@ with pkgs;
   globe-cli
   libreoffice
   firefox
+  libresprite
+  qbittorrent
+  zig
+  zls
 ]

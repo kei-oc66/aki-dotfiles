@@ -29,6 +29,27 @@
 ;; --- fido mode ---
 (fido-mode 1)
 
+;; --- tabs ---
+(global-tab-line-mode 1)
+
+(set-face-attribute 'tab-line nil
+                    :background (doom-color 'bg-alt) :box nil)
+(set-face-attribute 'tab-line-tab-inactive nil
+                    :background (doom-color 'bg-alt)
+                    :foreground (doom-color 'base5) :box nil)
+(set-face-attribute 'tab-line-tab-current nil
+                    :background (doom-color 'bg)
+                    :foreground (doom-color 'blue)
+                    :weight 'bold :box nil)
+
+(global-set-key (kbd "s-k") 'tab-line-switch-to-next-tab)
+(global-set-key (kbd "s-j") 'tab-line-switch-to-prev-tab)
+
+(global-set-key (kbd "s-q") 'kill-current-buffer)
+
+(require 'ansi-color)
+(add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
+
 ;; --- compile ---
 (setq project-vc-extra-root-markers '("meson.build"))
 (setq compile-command "meson compile -C out/build")

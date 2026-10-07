@@ -30,6 +30,20 @@ gomode() {
     esac
 }
 
+UE_ENGINE="$HOME/UnrealEngine"
+
+uebuild() {
+    local proj=$(ls "$PWD"/*.uproject | head -n1)
+    local name=$(basename "$proj" .uproject)
+    "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" "${name}Editor" Linux "${1:-Development}" -project="$proj" -waitmutex
+}
+
+ueclang() {
+    local proj=$(ls "$PWD"/*.uproject | head -n1)
+    local name=$(basename "$proj" .uproject)
+    "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" -mode=GenerateClangDatabase -project="$proj" "${name}Editor" Linux Development
+}
+
 __devshell_ps1() {
     local base='\[\e[38;2;10;40;120m\][\[\e[38;5;51m\]\u%pill:\w\[\e[38;2;10;40;120m\]]\[\e[0m\]\$ '
   if [ -n "$DEVSHELL_NAME" ]; then

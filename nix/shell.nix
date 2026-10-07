@@ -53,7 +53,7 @@ let
         libxext
         libxrender
       ];
-    runScript = "bash --rcfile <(echo 'PS1=\"(unreal-fhs) \\u@\\h:\\w\\$ \"')";
+    runScript = "bash --rcfile <(echo 'source ~/.aki-dotfiles/bash/extra.sh; PS1=\"(unreal-fhs) \\u@\\h:\\w\\$ \"')";
   };
 
   vulkanEnv = pkgs.mkShell {

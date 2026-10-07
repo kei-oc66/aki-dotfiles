@@ -18,4 +18,5 @@ epkgs: with epkgs; [
   haskell-mode
   beacon
   eat
+  zig-mode
 ]
