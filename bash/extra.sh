@@ -45,7 +45,7 @@ ueclang() {
 }
 
 __devshell_ps1() {
-    local base='\[\e[38;2;10;40;120m\][\[\e[38;5;51m\]\u%pill:\w\[\e[38;2;10;40;120m\]]\[\e[0m\]\$ '
+    local base='\[\e[38;2;10;40;120m\][\[\e[38;2;255;255;255m\]\u%pill:\w\[\e[38;2;10;40;120m\]]\[\e[0m\]\$ '
   if [ -n "$DEVSHELL_NAME" ]; then
     PS1="(\[\e[1;36m\]$DEVSHELL_NAME\[\e[0m\]) $base"
   else

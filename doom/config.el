@@ -33,11 +33,15 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-meltbus)
 (custom-set-faces!
-  '(hl-line :background"#282c34"));
+  '(hl-line :background"#282c34"))
+
+(custom-set-faces!
+  '(region :background "#3e4451" :foreground nil))
 
 (custom-set-faces!
   '(isearch :background "#98c379" :foreground "#282c34")
   '(lazy-highlight :background "#5c6370"))
+
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
@@ -53,6 +57,10 @@
 ;; Set background opacity (values range from 0.0 for fully transparent to 1.0 for opaque)
 (set-frame-parameter nil 'alpha-background 85) ;
 (add-to-list 'default-frame-alist '(alpha-background . 85))
+
+(display-battery-mode 1)
+
+(setq doom-modeline-battery t)
 
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
