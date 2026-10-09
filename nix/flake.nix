@@ -11,6 +11,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-esp-dev.url = "github:mirrexagon/nixpkgs-esp-dev";
+
+    nix-doom-emacs-unstraightened = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
+      inputs.nixpkgs.follows = "";
+    };
   };
 
   outputs =
@@ -38,6 +43,10 @@
               extraSpecialArgs = { inherit inputs; };
               users.aki = import ./home.nix;
               backupFileExtension = "backup";
+
+              sharedModules = [
+                inputs.nix-doom-emacs-unstraightened.homeModule
+              ];
             };
           }
         ];

@@ -36,10 +36,10 @@
 
   home.packages = import ./packages.nix { inherit pkgs inputs; };
 
-  programs.emacs = {
+  programs.doom-emacs = {
     enable = true;
-    package = pkgs.emacs-gtk;
-    extraPackages = import ../emacs/emacs-pkgs.nix;
+    doomDir = ../doom;
+    emacs = pkgs.emacs-gtk;
   };
 
   services.emacs.startWithUserSession = "graphical";
