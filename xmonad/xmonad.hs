@@ -24,10 +24,10 @@ myBorderWidth :: Dimension
 myBorderWidth = 2
 
 myNormalBorderColor, myFocusedBorderColor :: String
-myNormalBorderColor = "#464A56"
-myFocusedBorderColor = "#D85F00"
+myNormalBorderColor = "333333"
+myFocusedBorderColor = "#FFFFFF"
 
-mySpacing = spacingWithEdge 6
+mySpacing = spacingWithEdge 3
 
 mLayout = mkToggle (single MIRROR) (Tall 1 (3 / 100) (1 / 2) ||| Full)
 
@@ -93,6 +93,6 @@ myConfig =
       workspaces = myWorkspaces,
       layoutHook = avoidStruts $ toggleLayouts Full $ smartBorders $ mySpacing $ layoutHook def,
       manageHook = myManageHook <+> manageHook def,
-      startupHook = spawn "feh --bg-fill ~/Pictures/wallpapers/wall.png"
+      startupHook = spawn "feh --bg-fill ~/Pictures/wallpapers/wall4.png"
     }
     `additionalKeysP` myKeys

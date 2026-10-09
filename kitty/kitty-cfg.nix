@@ -42,27 +42,30 @@
   # split
   enabled_layouts = "splits,stack";
 
-  # doom-acario-dark colors
-  foreground = "#CEDBE5";
-  background = "#0D0E16";
-  selection_foreground = "#CEDBE5";
-  selection_background = "#0C213E";
-  cursor = "#D85F00";
+  foreground             = "#E0E0E0";
+  background             = "#000000";
+  selection_foreground   = "#000000";
+  selection_background   = "#E0E0E0";
+  cursor                 = "#FFFFFF";
+  cursor_text_color      = "#000000";
 
-  color0 = "#0F1019";
-  color8 = "#464A56";
-  color1 = "#D83441";
-  color9 = "#D83441";
-  color2 = "#79D836";
-  color10 = "#79D836";
-  color3 = "#D8B941";
-  color11 = "#D8B941";
-  color4 = "#3679D8";
-  color12 = "#3679D8";
-  color5 = "#8041D8";
-  color13 = "#AB11D8";
-  color6 = "#36D8BD";
-  color14 = "#36D8BD";
-  color7 = "#B2B2B2";
-  color15 = "#D0D0D0";
+  # Normal colors
+  color0 = "#000000";
+  color1 = "#707070";
+  color2 = "#858585";
+  color3 = "#999999";
+  color4 = "#ADADAD";
+  color5 = "#C2C2C2";
+  color6 = "#D6D6D6";
+  color7 = "#E0E0E0";
+
+  # Bright colors
+  color8  = "#404040";
+  color9  = "#858585";
+  color10 = "#999999";
+  color11 = "#ADADAD";
+  color12 = "#C2C2C2";
+  color13 = "#D6D6D6";
+  color14 = "#EBEBEB";
+  color15 = "#FFFFFF";
 }
