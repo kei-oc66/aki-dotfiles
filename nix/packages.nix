@@ -44,4 +44,6 @@ with pkgs;
   cloudflare-warp
   steam
   prismlauncher
+  xclip
+  flameshot
 ]
