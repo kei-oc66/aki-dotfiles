@@ -21,7 +21,7 @@
 ;; See 'C-h v doom-font' for documentation and more examples of what they
 ;; accept. For example:
 ;;
-(setq doom-font (font-spec :family "ProFont IIx Nerd Font Mono" :size 18))
+(setq doom-font (font-spec :family "BigBlueTermPlus Nerd Font Mono" :size 18))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -61,6 +61,16 @@
 (display-battery-mode 1)
 
 (setq doom-modeline-battery t)
+
+(set-eglot-client! '(c-mode c++-mode objc-mode)
+                   '("clangd"
+                     "--header-insertion=never"
+                     "--background-index"
+                     "--clang-tidy=false"
+                     "--pch-storage=disk"
+                     "-j=2"))
+
+(remove-hook 'doom-first-file-hook #'envrc-global-mode)
 
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!

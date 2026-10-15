@@ -107,6 +107,18 @@ let
       export DEVSHELL_NAME="raylib-dev"
     '';
   };
+
+  javaEnv = pkgs.mkShell {
+    packages = with pkgs; [
+      jdk21
+      maven
+      gradle
+      jdt-language-server
+    ];
+    shellHook = ''
+      export DEVSHELL_NAME="javaXDDDDDDDDD-dev"
+    '';
+  };
 in
 {
   inherit unrealFHS;
@@ -116,5 +128,6 @@ in
     vulkan = vulkanEnv;
     sdl2 = sdl2Env;
     raylib = raylibEnv;
+    java = javaEnv;
   };
 }

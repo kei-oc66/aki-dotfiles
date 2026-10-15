@@ -30,7 +30,6 @@ with pkgs;
   yt-dlp
   ani-cli
   mpv
-  inputs.spotatui.packages.${pkgs.stdenv.hostPlatform.system}.default
   (writeShellScriptBin "nixfmt-wrapper" ''
     exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
   '')
@@ -38,8 +37,11 @@ with pkgs;
   globe-cli
   libreoffice
   firefox
-  libresprite
   qbittorrent
   zig
   zls
+  aseprite
+  cloudflare-warp
+  steam
+  prismlauncher
 ]

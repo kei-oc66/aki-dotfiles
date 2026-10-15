@@ -1,9 +1,11 @@
+;;; init.el --- -*- lexical-binding: t; -*-
+
 ;; Redirect native compilation cache and auto-saves away from ~/.emacs.d
 (setq warning-minimum-level :error)
 (setq user-emacs-directory (expand-file-name "~/.cache/emacs/"))
 (setq inhibit-startup-screen t)
 
-; --- Transparency ---
+;; --- Transparency ---
 (set-frame-parameter (selected-frame) 'alpha '(85 . 85))
 (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
@@ -15,16 +17,18 @@
 
 (setq ring-bell-function 'ignore)
 (setq visible-bell nil)
+(electric-pair-mode 1)
 
 ;; --- Theme Configuration ---
 (require 'doom-themes)
-(load-theme 'doom-acario-dark t)
+(load-theme 'doom-meltbus t)
 (require 'doom-modeline)
 (doom-modeline-mode 1)
 (display-time-mode 1)
 (display-battery-mode 1)
 
-(set-face-attribute 'default nil :family "ProFont IIx Nerd Font Mono" :height 150)
+(set-face-attribute 'default nil
+                    :family "BigBlueTermPlus Nerd Font Mono" :height 160)
 
 ;; --- fido mode ---
 (fido-mode 1)
@@ -44,17 +48,16 @@
 
 (global-set-key (kbd "s-k") 'tab-line-switch-to-next-tab)
 (global-set-key (kbd "s-j") 'tab-line-switch-to-prev-tab)
-
 (global-set-key (kbd "s-q") 'kill-current-buffer)
 
 (require 'ansi-color)
 (add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
 
 ;; --- compile ---
-(setq project-vc-extra-root-markers '("meson.build"))
+;; Default for meson projects. Unreal projects override this in their own
+;; .dir-locals.el:  ((nil . ((compile-command . "uebuild"))))
+(setq project-vc-extra-root-markers '("meson.build" "*.uproject"))
 (setq compile-command "meson compile -C out/build")
-(setq prjectile-project-compilation-cmd "meson compile -C out/build")
-
 
 (global-set-key (kbd "C-c c") #'project-compile)
 (global-set-key (kbd "C-c r") #'recompile)
@@ -71,6 +74,9 @@
 (require 'evil-collection)
 (evil-collection-init)
 
+;; Let SPC act as a leader key instead of a cursor motion
+(define-key evil-motion-state-map (kbd "SPC") nil)
+
 ;; --- Which-key ---
 (require 'which-key)
 (which-key-mode)
@@ -79,7 +85,7 @@
 (require 'vertico)
 (vertico-mode 1)
 
-;; --- marginalia
+;; --- Marginalia ---
 (require 'marginalia)
 (marginalia-mode 1)
 
@@ -87,20 +93,15 @@
 (require 'orderless)
 (setq completion-styles '(orderless basic)
       completion-category-defaults nil
-      completion-category-overrides '((file(styles partial-completion)))
-      )
+      completion-category-overrides '((file (styles partial-completion))))
 
-;; --- Consult Setup ---
+;; --- Consult ---
 (require 'consult)
-
-;; Optionally, add convenient keybindings for Consult search commands
-(global-set-key (kbd "C-s") 'consult-line)          ;; Search current buffer (like swiper)
-(global-set-key (kbd "C-x b") 'consult-buffer)      ;; Switch buffers with previews
-(global-set-key (kbd "M-y") 'consult-yank-pop)      ;; Browse kill ring
-(global-set-key (kbd "C-c h") 'consult-history)     ;; Command history
-(global-set-key (kbd "C-c m") 'consult-mode-command);; Run command based on major mode
-
-;; For searching project files or grep (if using project.el)
+(global-set-key (kbd "C-s") 'consult-line)
+(global-set-key (kbd "C-x b") 'consult-buffer)
+(global-set-key (kbd "M-y") 'consult-yank-pop)
+(global-set-key (kbd "C-c h") 'consult-history)
+(global-set-key (kbd "C-c m") 'consult-mode-command)
 (global-set-key (kbd "C-c f") 'consult-find)
 (global-set-key (kbd "C-c g") 'consult-ripgrep)
 
@@ -113,8 +114,8 @@
 (require 'nix-mode)
 (add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-mode))
 (add-hook 'nix-mode-hook
-    (lambda ()
-        (add-hook 'before-save-hook #'nix-format-buffer nil t)))
+          (lambda ()
+            (add-hook 'before-save-hook #'nix-format-buffer nil t)))
 (setq nix-nixfmt-bin "nixfmt-wrapper")
 
 ;; --- Envrc ---
@@ -127,13 +128,13 @@
 
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
-    '((c-mode c++-mode) . ("clangd"
-                           "--header-insertion=never"
-                           "--background-index"
-                           "--clang-tidy=false"
-                           "-j=2"))))
+               '((c-mode c++-mode) . ("clangd"
+                                      "--header-insertion=never"
+                                      "--background-index"
+                                      "--clang-tidy=false"
+                                      "-j=2"))))
 
-(with-eval-after-load 'evil
+(with-eval-after-load 'eglot
   (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
   (evil-define-key 'normal eglot-mode-map (kbd "gD") 'eglot-find-declaration))
 
@@ -143,7 +144,7 @@
 (custom-set-faces
  '(flymake-error ((t (:underline (:style wave :color "red")))))
  '(flymake-warning ((t (:underline (:style wave :color "orange")))))
- '(flymake-note ((t (:underline (:style wave :color "cayan"))))))
+ '(flymake-note ((t (:underline (:style wave :color "cyan"))))))
 
 ;; --- Corfu ---
 (require 'corfu)
@@ -158,7 +159,6 @@
 ;; --- Haskell ---
 (require 'haskell-mode)
 (add-hook 'haskell-mode-hook #'eglot-ensure)
-
 (add-hook 'haskell-mode-hook
           (lambda ()
             (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
@@ -167,3 +167,63 @@
 (require 'eat)
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
 
+;; --- Windows ---
+(winner-mode 1)
+
+(with-eval-after-load 'ace-window
+  (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l)))
+
+(defvar my/saved-window-config nil)
+
+(defun my/toggle-maximize-window ()
+  "Maximize the current window, or restore the previous layout."
+  (interactive)
+  (if (and my/saved-window-config (one-window-p))
+      (progn
+        (set-window-configuration my/saved-window-config)
+        (setq my/saved-window-config nil))
+    (setq my/saved-window-config (current-window-configuration))
+    (delete-other-windows)))
+
+;; --- Treemacs ---
+;; Project root comes from project.el (see project-vc-extra-root-markers).
+(with-eval-after-load 'treemacs
+  (treemacs-filewatch-mode 1)
+  (require 'treemacs-nerd-icons)
+  (treemacs-load-theme "nerd-icons"))
+
+;; --- Leader keys ---
+(use-package general
+  :config
+  (general-create-definer my/leader
+    :states '(normal visual motion)
+    :keymaps 'override
+    :prefix "SPC")
+
+  (my/leader
+    "w"   '(:ignore t :which-key "window")
+    "w h" '(split-window-below :which-key "split horizontal")
+    "w v" '(split-window-right :which-key "split vertical")
+    "w w" '(ace-window :which-key "select window")
+    "w o" '(my/toggle-maximize-window :which-key "maximize/restore")
+    "w d" '(delete-window :which-key "close window")
+    "w u" '(winner-undo :which-key "undo layout")
+    "t"   '(:ignore t :which-key "toggle")
+    "t t" '(treemacs-add-and-display-current-project-exclusively
+            :which-key "treemacs project")
+    "t e" '(treemacs :which-key "toggle treemacs")))
+
+(defun my/cpp-tabs ()
+  (setq-local indent-tabs-mode t
+              tab-width 4
+              c-basic-offset 4
+              evil-shift-width 4)
+  (c-set-offset 'innamespace 0)
+  (add-hook 'before-save-hook
+            (lambda () (when (eglot-managed-p) (eglot-format-buffer)))
+            nil t))
+
+(add-hook 'c-mode-hook #'my/cpp-tabs)
+(add-hook 'c++-mode-hook #'my/cpp-tabs)
+
+;;; init.el ends here

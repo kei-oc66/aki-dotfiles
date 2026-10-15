@@ -1,11 +1,28 @@
 epkgs: with epkgs; [
-  git
-  ripgrep
-  fd
-  clang
-  zig
-  zls
-  haskell-language-server
-  meson
-  ninja
+  doom-themes
+  doom-modeline
+  evil
+  evil-collection
+  magit
+  nerd-icons
+  vertico
+  rainbow-delimiters
+  nix-mode
+  envrc
+  eglot
+  corfu
+  meson-mode
+  consult
+  orderless
+  marginalia
+  haskell-mode
+  beacon
+  eat
+  zig-mode
+  ninja-mode
+  treemacs
+  markdown-mode
+  ace-window
+  general
+  treemacs-nerd-icons
 ]

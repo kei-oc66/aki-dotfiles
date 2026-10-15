@@ -41,7 +41,7 @@ myKeys =
     ("M-S-r", spawn "xmonad --restart"),
     ("M-S-c", spawn "xmonad --recompile && xmonad --restart"),
     ("M-t", spawn myTerminal),
-    ("M-b", spawn "librewolf"),
+    ("M-b", spawn "firefox"),
     ("M-f", sendMessage (TL.Toggle "Full")),
     ("M-e", spawn "emacsclient -c"),
     ("M-h", windows W.focusUp),

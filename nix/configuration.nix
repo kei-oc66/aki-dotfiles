@@ -37,6 +37,7 @@
   services.journald.extraConfig = "Storage=persistent";
   services.displayManager.ly.enable = true;
   services.asusd.enable = true;
+  services.cloudflare-warp.enable = true;
 
   hardware.graphics = {
     enable = true;
@@ -93,10 +94,14 @@
     asusctl
     lm_sensors
     stress-ng
+    cloudflare-warp
   ];
+
+  systemd.targets.multi-user.wants = [ "warp-svc.service" ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.profont
+    nerd-fonts.bigblue-terminal
   ];
 
   nix.settings.experimental-features = [

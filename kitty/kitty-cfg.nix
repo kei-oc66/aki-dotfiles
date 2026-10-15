@@ -1,6 +1,6 @@
 {
   hide_window_decorations = "yes";
-  font_family = "ProFont IIx Nerd Font Mono";
+  font_family = "BigBlueTermPlus Nerd Font Mono";
   font_size = "16.0";
 
   enable_audio_bell = "no";
@@ -42,12 +42,12 @@
   # split
   enabled_layouts = "splits,stack";
 
-  foreground             = "#E0E0E0";
-  background             = "#000000";
-  selection_foreground   = "#000000";
-  selection_background   = "#E0E0E0";
-  cursor                 = "#FFFFFF";
-  cursor_text_color      = "#000000";
+  foreground = "#E0E0E0";
+  background = "#000000";
+  selection_foreground = "#000000";
+  selection_background = "#E0E0E0";
+  cursor = "#FFFFFF";
+  cursor_text_color = "#000000";
 
   # Normal colors
   color0 = "#000000";
@@ -60,8 +60,8 @@
   color7 = "#E0E0E0";
 
   # Bright colors
-  color8  = "#404040";
-  color9  = "#858585";
+  color8 = "#404040";
+  color9 = "#858585";
   color10 = "#999999";
   color11 = "#ADADAD";
   color12 = "#C2C2C2";
