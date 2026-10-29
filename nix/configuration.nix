@@ -30,7 +30,7 @@
       "amdgpu"
       "nvidia"
     ];
-    windowManager.xmonad.enable = true;
+    windowManager.i3.enable = true;
     desktopManager.xterm.enable = false;
   };
 

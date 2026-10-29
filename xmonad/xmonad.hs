@@ -94,6 +94,6 @@ myConfig =
       workspaces = myWorkspaces,
       layoutHook = avoidStruts $ toggleLayouts Full $ smartBorders $ mySpacing $ layoutHook def,
       manageHook = myManageHook <+> manageHook def,
-      startupHook = spawn "feh --bg-fill ~/Pictures/wallpapers/wall4.png"
+      startupHook = spawn "feh --bg-fill ~/Pictures/wallpapers/wall7.jpg"
     }
     `additionalKeysP` myKeys

@@ -6,8 +6,8 @@
 (setq inhibit-startup-screen t)
 
 ;; --- Transparency ---
-(set-frame-parameter (selected-frame) 'alpha '(85 . 85))
-(add-to-list 'default-frame-alist '(alpha . (85 . 85)))
+;; (set-frame-parameter (selected-frame) 'alpha '(85 . 85))
+;; (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
 ;;; Remove GUI decorations globally
 (tool-bar-mode -1)
@@ -29,6 +29,8 @@
 
 (set-face-attribute 'default nil
                     :family "BigBlueTermPlus Nerd Font Mono" :height 160)
+
+(setq create-lockfiles nil)
 
 ;; --- fido mode ---
 (fido-mode 1)

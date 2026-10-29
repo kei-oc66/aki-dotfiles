@@ -48,11 +48,15 @@ in
 
   xsession.enable = true;
 
-  xsession.windowManager.xmonad = {
+  xsession.windowManager.i3 = {
     enable = true;
-    enableContribAndExtras = true;
-    config = ../xmonad/xmonad.hs;
+    config = null;
+    extraConfig = builtins.readFile ../i3/config;
   };
+
+  home.file.".config/i3status/config".source = ../i3/status.conf;
+
+  home.file.".config/rofi/config.rasi".source = ../i3/rofi.rasi;
 
   home.packages = (import ./packages.nix { inherit pkgs inputs; }) ++ ueScripts;
 
@@ -94,7 +98,7 @@ in
     backend = "glx";
     vSync = true;
     settings = {
-      corner-radius = 8;
+      corner-radius = 0;
       shadow = true;
       shadow-opacity = 0.5;
     };

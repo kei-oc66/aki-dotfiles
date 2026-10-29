@@ -1,0 +1,139 @@
+# ── Retro monochrome i3 ──────────────────────────
+
+set $mod Mod1
+set $bg #000000
+set $fg #ffffff
+set $gray #888888
+set $dark #222222
+
+# Font
+font pango:BigBlueTermPlus Nerd Font Mono 14
+
+# Gaps and borders
+default_border pixel 3
+default_floating_border pixel 3
+
+for_window [class="Emacs"] border pixel 3
+
+smart_borders on
+hide_edge_borders none
+gaps inner 6
+gaps outer 3
+
+# Monochrome window colors
+# class             border  background text    indicator child_border
+client.focused       $fg     $bg        $fg     $gray     $fg
+client.unfocused     $gray   $bg        $gray   $dark     $gray
+client.focused_inactive $gray $bg       $gray   $dark     $gray
+client.urgent        $fg     $fg        $bg     $fg       $fg
+client.placeholder   $dark   $bg        $gray   $dark     $dark
+client.background    $bg
+
+# Terminal
+bindsym $mod+t exec kitty
+
+# Application launcher
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+b exec firefox
+bindsym $mod+e exec emacsclient -c
+bindsym $mod+p exec flameshot gui
+
+# Window management
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Focus: Vim keys
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move windows
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Layouts
+bindsym $mod+v layout toggle split
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+
+# Workspaces
+set $ws1 "1: TERM"
+set $ws2 "2: WEB"
+set $ws3 "3: CODE"
+set $ws4 "4: SYS"
+set $ws5 "5: MISC"
+
+assign [class="^firefox$"] $ws2
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Move windows to workspaces
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Reload / restart
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Lock screen
+bindsym $mod+Shift+x exec i3lock -c 000000
+
+# Resize mode
+mode "resize" {
+    bindsym h resize shrink width 10 px
+    bindsym j resize grow height 10 px
+    bindsym k resize shrink height 10 px
+    bindsym l resize grow width 10 px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# Start compositor
+exec --no-startup-id picom --config ~/.config/picom/picom.conf
+
+# Status bar
+bar {
+    position bottom
+    status_command i3status -c ~/.config/i3status/config
+    font pango:BigBlueTermPlus Nerd Font Mono 12
+
+    colors {
+        background $bg
+        statusline $fg
+        separator $gray
+
+        focused_workspace  $fg $fg $bg
+        active_workspace   $dark $dark $fg
+        inactive_workspace $bg $bg $gray
+        urgent_workspace   $fg $fg $bg
+    }
+}

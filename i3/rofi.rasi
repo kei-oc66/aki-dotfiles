@@ -1,0 +1,86 @@
+
+/* Retro monochrome Rofi */
+
+configuration {
+    modi: "drun";
+    show-icons: false;
+    display-drun: "RUN";
+    drun-display-format: "{name}";
+    font: "BigBlueTermPlus Nerd Font Mono 14";
+    terminal: "kitty";
+}
+
+* {
+    background-color: #000000;
+    text-color: #ffffff;
+    border-color: #888888;
+    selected-normal-background: #ffffff;
+    selected-normal-foreground: #000000;
+    selected-active-background: #222222;
+    selected-active-foreground: #ffffff;
+    selected-urgent-background: #888888;
+    selected-urgent-foreground: #000000;
+}
+
+window {
+    width: 42%;
+    border: 3px;
+    border-color: #ffffff;
+    border-radius: 0px;
+    padding: 16px;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    background-color: #000000;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: #000000;
+    text-color: #ffffff;
+    border: 0px 0px 2px 0px;
+    border-color: #888888;
+    padding: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: #000000;
+    text-color: #888888;
+    padding: 0px 8px 0px 0px;
+}
+
+entry {
+    background-color: #000000;
+    text-color: #ffffff;
+    placeholder: "Search...";
+    placeholder-color: #888888;
+}
+
+listview {
+    background-color: #000000;
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    spacing: 2px;
+    scrollbar: false;
+}
+
+element {
+    background-color: #000000;
+    text-color: #ffffff;
+    padding: 8px;
+}
+
+element selected {
+    background-color: #ffffff;
+    text-color: #000000;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+}
