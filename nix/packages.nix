@@ -46,4 +46,5 @@ with pkgs;
   prismlauncher
   xclip
   flameshot
+  obs-studio
 ]

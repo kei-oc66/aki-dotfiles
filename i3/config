@@ -33,7 +33,7 @@ client.background    $bg
 bindsym $mod+t exec kitty
 
 # Application launcher
-bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+d exec --no-startup-id rofi -theme ~/.config/rofi/config.rasi -show drun
 bindsym $mod+b exec firefox
 bindsym $mod+e exec emacsclient -c
 bindsym $mod+p exec flameshot gui
@@ -124,7 +124,7 @@ exec --no-startup-id picom --config ~/.config/picom/picom.conf
 bar {
     position bottom
     status_command i3status -c ~/.config/i3status/config
-    font pango:BigBlueTermPlus Nerd Font Mono 12
+    font pango:BigBlueTermPlus Nerd Font Mono 14
 
     colors {
         background $bg
