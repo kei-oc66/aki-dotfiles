@@ -8,7 +8,6 @@ with pkgs;
   ripgrep
   fzf
   btop
-  fastfetch
   tmux
   telegram-desktop
   direnv
