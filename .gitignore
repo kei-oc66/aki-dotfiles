@@ -1,13 +1,13 @@
-# Editor temp/backup files
+# emacs tmep
 #*#
 *~
 .#*
 
-# Nix build outputs
+# nixos build outputs
 result
 result-*
 
-# direnv cache (if you use it)
+# direnv cache
 .direnv/
 
 # OS junk
