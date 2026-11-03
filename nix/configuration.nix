@@ -99,6 +99,11 @@
 
   systemd.targets.multi-user.wants = [ "warp-svc.service" ];
 
+  services.xserver.xkb = {
+    layout = "us,cn,ru";
+    variant = ",ug,";
+  };
+
   fonts.packages = with pkgs; [
     nerd-fonts.profont
     nerd-fonts.bigblue-terminal

@@ -46,4 +46,22 @@ with pkgs;
   xclip
   flameshot
   obs-studio
+  (
+    (pkgs.unityhub.override {
+      extraLibs = pkgs: [
+        pkgs.ncurses
+        pkgs.stdenv.cc.cc.lib
+      ];
+    }).overrideAttrs
+    (old: {
+      postFixup = (old.postFixup or "") + ''
+        wrapProgram $out/opt/unityhub/unityhub \
+          --prefix LD_LIBRARY_PATH : /usr/lib64
+      '';
+    })
+  )
+  csharp-ls
+  dotnet-sdk
+  unclutter-xfixes
+  xkb-switch
 ]

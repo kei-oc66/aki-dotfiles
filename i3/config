@@ -28,15 +28,39 @@ client.urgent        $fg     $fg        $bg     $fg       $fg
 client.placeholder   $dark   $bg        $gray   $dark     $dark
 client.background    $bg
 
+# startup
+exec --no-startup-id unclutter --timeout 3
+
 # apps
-bindsym $mod+t exec kitty
 bindsym $mod+d exec --no-startup-id rofi -theme ~/.config/rofi/config.rasi -show drun
+bindsym $mod+t exec kitty
 bindsym $mod+b exec firefox
 bindsym $mod+e exec emacsclient -c
 bindsym $mod+p exec flameshot gui
 
+# btop
+for_window [class="btop"] floating enable
+for_window [class="btop"] resize set 1150 650
+for_window [class="btop"] move position center
+
+bindsym $mod+a exec kitty --class btop -e btop
+
+# wiremix
+for_window [class="wiremix"] floating enable
+for_window [class="wiremix"] resize set 500 600
+for_window [class="wiremix"] move position 1300 px 200 px
+
+bindsym $mod+i exec kitty --class wiremix -e wiremix
+
+# yazi
+for_window [class="yazi"] floating enable
+for_window [class="yazi"] resize set 1200 600
+for_window [class="yazi"] move position center
+
+bindsym $mod+y exec kitty --class yazi -e yazi
+
 # window management
-bindsym $mod+q kill
+bindsym $mod+shift+q kill
 bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
@@ -96,6 +120,11 @@ bindsym $mod+Shift+r restart
 
 # lock screen
 bindsym $mod+Control+l exec i3lock -c 000000
+
+# layouts 
+bindsym $mod+Ctrl+e exec xkb-switch -s us
+bindsym $mod+Ctrl+u exec xkb-switch -s 'cn(ug)'
+bindsym $mod+Ctrl+r exec xkb-switch -s ru
 
 # resize mode
 mode "resize" {

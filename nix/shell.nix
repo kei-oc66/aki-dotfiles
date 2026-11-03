@@ -78,7 +78,7 @@ let
     '';
   };
 
-  sdl2Env = pkgs.mkShell {
+  cLangEnv = pkgs.mkShell {
     packages = with pkgs; [
       pkg-config
       gcc
@@ -88,23 +88,11 @@ let
       ninja
       cjson
       SDL2
-    ];
-    shellHook = ''
-      export DEVSHELL_NAME="sdl2-dev"
-    '';
-  };
-
-  raylibEnv = pkgs.mkShell {
-    packages = with pkgs; [
-      pkg-config
       raylib
-      gcc
-      gdb
-      meson
-      ninja
+      notcurses
     ];
     shellHook = ''
-      export DEVSHELL_NAME="raylib-dev"
+      export DEVSHELL_NAME="c-dev"
     '';
   };
 
@@ -126,8 +114,7 @@ in
   devShells = {
     unreal = unrealFHS.env;
     vulkan = vulkanEnv;
-    sdl2 = sdl2Env;
-    raylib = raylibEnv;
+    c = cLangEnv;
     java = javaEnv;
   };
 }

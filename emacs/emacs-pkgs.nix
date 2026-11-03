@@ -24,5 +24,6 @@ epkgs: with epkgs; [
   markdown-mode
   ace-window
   general
+  csharp-mode
   treemacs-nerd-icons
 ]

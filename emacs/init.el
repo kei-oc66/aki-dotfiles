@@ -228,4 +228,12 @@
 (add-hook 'c-mode-hook #'my/cpp-tabs)
 (add-hook 'c++-mode-hook #'my/cpp-tabs)
 
+(require 'csharp-mode)
+
+(add-hook 'csharp-mode-hook #'eglot-ensure)
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(csharp-mode . ("csharp-ls"))))
+
 ;;; init.el ends here

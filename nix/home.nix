@@ -24,6 +24,17 @@ let
     (ueScript "uebuild" ''"''${name}Editor" Linux "$config" "-project=$proj" -NoHotReload -waitmutex'')
     (ueScript "ueclang" ''-mode=GenerateClangDatabase "-project=$proj" "''${name}Editor" Linux Development'')
   ];
+
+  unityhubPackage = pkgs.unityhub.override {
+    extraLibs = _: [
+      pkgs.ncurses
+    ];
+  };
+
+  unityhub = pkgs.writeShellScriptBin "unityhub" ''
+    export LD_LIBRARY_PATH="/usr/lib:/usr/lib64''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    exec ${unityhubPackage}/bin/unityhub "$@"
+  '';
 in
 {
   home.username = "aki";
@@ -34,6 +45,7 @@ in
       name = "Aki";
       email = "119925169+kei-oc66@users.noreply.github.com";
     };
+    lfs.enable = true;
   };
 
   home.stateVersion = "26.05";
