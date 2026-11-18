@@ -4,9 +4,9 @@
   window_padding_width = "8";
   confirm_os_window_close = "0";
 
-  # BigBlueTermPlus retro font
-  font_family = "BigBlueTermPlus Nerd Font Mono";
-  font_size = "16.0";
+  # Font
+  font_family = "Mononoki Nerd Font Mono";
+  font_size = "20.0";
 
   # No sound
   enable_audio_bell = "no";
@@ -15,21 +15,25 @@
   # Cursor
   cursor_shape = "beam";
   cursor_blink_interval = "0";
-  cursor = "#FFFFFF";
-  cursor_text_color = "#000000";
+  cursor = "#9783b1";
+  cursor_text_color = "#251D2F";
 
   # Scrollback
   scrollback_lines = "10000";
 
-  # Solid black background
-  background = "#000000";
-  foreground = "#FFFFFF";
-  background_opacity = "1.0";
+  # Doom Feather Dark colors
+  background = "#251D2F";
+  foreground = "#c4b8d3";
+  background_opacity = "0.85";
   dynamic_background_opacity = "no";
 
   # Selection
-  selection_foreground = "#000000";
-  selection_background = "#FFFFFF";
+  selection_foreground = "#c4b8d3";
+  selection_background = "#2257A0";
+
+  # Borders
+  active_border_color = "#7A619A";
+  inactive_border_color = "#342942";
 
   # Tab bar
   tab_bar_style = "powerline";
@@ -37,6 +41,7 @@
 
   # URLs
   url_style = "curly";
+  url_color = "#7dcfff";
   detect_urls = "yes";
 
   # Clipboard
@@ -50,23 +55,23 @@
   # Splits
   enabled_layouts = "splits,stack";
 
-  # Normal monochrome palette
-  color0 = "#000000";
-  color1 = "#777777";
-  color2 = "#999999";
-  color3 = "#AAAAAA";
-  color4 = "#888888";
-  color5 = "#BBBBBB";
-  color6 = "#CCCCCC";
-  color7 = "#E0E0E0";
+  # Normal colors
+  color0 = "#1A1521";
+  color1 = "#ff6c6b";
+  color2 = "#98be65";
+  color3 = "#ECBE7B";
+  color4 = "#51afef";
+  color5 = "#7A619A";
+  color6 = "#1abc9c";
+  color7 = "#c4b8d3";
 
-  # Bright monochrome palette
-  color8 = "#444444";
-  color9 = "#999999";
-  color10 = "#AAAAAA";
-  color11 = "#BBBBBB";
-  color12 = "#CCCCCC";
-  color13 = "#DDDDDD";
-  color14 = "#EEEEEE";
-  color15 = "#FFFFFF";
+  # Bright colors
+  color8 = "#503F65";
+  color9 = "#ff6c6b";
+  color10 = "#98be65";
+  color11 = "#ECBE7B";
+  color12 = "#7dcfff";
+  color13 = "#9783b1";
+  color14 = "#7dcfff";
+  color15 = "#D3CADE";
 }

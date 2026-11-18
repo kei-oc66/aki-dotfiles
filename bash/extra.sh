@@ -60,13 +60,13 @@ ueclang() {
     echo "Compilation database copied for $name"
 }
 
-__devshell_ps1() {
-    local base='\[\e[38;2;53;107;69m\][\[\e[38;2;255;255;255m\]\u%pill:\w\[\e[38;2;53;107;69m\]]\[\e[0m\]\$ '
-  if [ -n "$DEVSHELL_NAME" ]; then
-    PS1="(\[\e[1;36m\]$DEVSHELL_NAME\[\e[0m\]) $base"
-  else
-    PS1="$base"
-  fi
-}
+#__devshell_ps1() {
+#    local base='\[\e[38;2;53;107;69m\][\[\e[38;2;255;255;255m\]\u%pill:\w\[\e[38;2;53;107;69m\]]\[\e[0m\]\$ '
+#  if [ -n "$DEVSHELL_NAME" ]; then
+#    PS1="(\[\e[1;36m\]$DEVSHELL_NAME\[\e[0m\]) $base"
+#  else
+#    PS1="$base"
+#  fi
+#}
 
-PROMPT_COMMAND="__devshell_ps1${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+#PROMPT_COMMAND="__devshell_ps1${PROMPT_COMMAND:+;$PROMPT_COMMAND}"

@@ -1,36 +1,43 @@
 set $mod Mod1
 
 # colors
-set $bg #000000
-set $fg #ffffff
-set $gray #888888
-set $dark #222222
+set $bg #251D2F
+set $fg #c4b8d3
+set $gray #7A619A
+set $dark #1A1521
+set $purple #9783b1
+set $red #ff6c6b
 
 # font
-font pango:BigBlueTermPlus Nerd Font Mono 14
+font pango:Mononoki Nerd Font Mono 16
 
 # decorations
-default_border pixel 3
-default_floating_border pixel 3
+default_border pixel 1
+default_floating_border pixel 1
 
-for_window [class="Emacs"] border pixel 3
+for_window [class="Emacs"] border pixel 1
 
 smart_borders on
 hide_edge_borders none
-gaps inner 6
-gaps outer 3
+gaps inner 1
+gaps outer 1
 
 # class             border  background text    indicator child_border
-client.focused       $fg     $bg        $fg     $gray     $fg
-client.unfocused     $gray   $bg        $gray   $dark     $gray
-client.focused_inactive $gray $bg       $gray   $dark     $gray
-client.urgent        $fg     $fg        $bg     $fg       $fg
-client.placeholder   $dark   $bg        $gray   $dark     $dark
-client.background    $bg
+client.focused            $purple $bg        $fg     $red     $purple
+client.unfocused          $gray   $dark      $fg     $dark     $gray
+client.focused_inactive   $gray   $dark      $fg     $dark     $gray
+client.urgent             $red    $red       $bg     $red      $red
+client.placeholder        $dark   $bg        $gray   $dark     $dark
+client.background         $bg
 
 # startup
 exec --no-startup-id unclutter --timeout 3
+exec --no-startup-id feh --bg-fill ~/Pictures/wallpapers/wallpaper.png
+exec_always --no-startup-id autotiling
 
+# system
+bindsym Mod4+m exec brightnessctl s +5%
+bindsym Mod4+h exec brightnessctl s 5%-
 # apps
 bindsym $mod+d exec --no-startup-id rofi -theme ~/.config/rofi/config.rasi -show drun
 bindsym $mod+t exec kitty
@@ -40,7 +47,7 @@ bindsym $mod+p exec flameshot gui
 
 # btop
 for_window [class="btop"] floating enable
-for_window [class="btop"] resize set 1150 650
+for_window [class="btop"] resize set 1210 750
 for_window [class="btop"] move position center
 
 bindsym $mod+a exec kitty --class btop -e btop
@@ -122,9 +129,9 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Control+l exec i3lock -c 000000
 
 # layouts 
-bindsym $mod+Ctrl+e exec xkb-switch -s us
-bindsym $mod+Ctrl+u exec xkb-switch -s 'cn(ug)'
-bindsym $mod+Ctrl+r exec xkb-switch -s ru
+bindsym $mod+Control+e exec xkb-switch -s us
+bindsym $mod+Control+u exec xkb-switch -s 'cn(ug)'
+bindsym $mod+Control+r exec xkb-switch -s ru
 
 # resize mode
 mode "resize" {
@@ -140,7 +147,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # Scratchpad
-bindsym Mod4+Shift+minus move scratchpad
+bindsym Mod4+Control+minus move scratchpad
 bindsym Mod4+minus scratchpad show
 
 # Start compositor
@@ -150,16 +157,17 @@ exec --no-startup-id picom --config ~/.config/picom/picom.conf
 bar {
     position bottom
     status_command i3status -c ~/.config/i3status/config
-    font pango:BigBlueTermPlus Nerd Font Mono 14
+    font pango:Mononoki Nerd Font Mono 14
 
     colors {
-        background $bg
-        statusline $fg
-        separator $gray
+    background $bg
+    statusline $fg
+    separator $gray
 
-        focused_workspace  $fg $fg $bg
-        active_workspace   $dark $dark $fg
-        inactive_workspace $bg $bg $gray
-        urgent_workspace   $fg $fg $bg
+    focused_workspace  $purple $purple $bg
+    active_workspace   $dark   $dark   $fg
+    inactive_workspace $bg     $bg     $gray
+    urgent_workspace   $red    $red    $bg
     }
+
 }

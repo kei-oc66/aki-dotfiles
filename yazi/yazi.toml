@@ -21,7 +21,7 @@ open = [
     { run = 'xdg-open "$@"', desc = "Open", for = "unix" }
 ]
 pdf = [
-    { run = 'mupdf "$@"', desc = "MuPDF", orphan = true, for = "unix" }
+    { run = 'okular "$@"', desc = "Okular", orphan = true, for = "unix" }
 ]
 video = [
     { run = 'vlc "$@"', desc = "VLC Media Player", orphan = true, for = "unix" }

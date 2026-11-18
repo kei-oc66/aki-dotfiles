@@ -26,4 +26,7 @@ epkgs: with epkgs; [
   general
   csharp-mode
   treemacs-nerd-icons
+  avy
+  evil-surround
+  evil-commentary
 ]

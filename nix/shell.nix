@@ -71,6 +71,8 @@ let
       vulkan-loader
       vulkan-validation-layers
       imgui
+      cmake
+      glm
     ];
     shellHook = ''
       export VK_LAYER_PATH="${pkgs.vulkan-validation-layers}/share/vulkan/explicit_layer.d"
@@ -85,11 +87,17 @@ let
       gdb
       clang-tools
       meson
+      cmakeMinimal
       ninja
       cjson
       SDL2
+      sdl3
       raylib
       notcurses
+      imgui
+      raygui
+      sfml
+      glm
     ];
     shellHook = ''
       export DEVSHELL_NAME="c-dev"

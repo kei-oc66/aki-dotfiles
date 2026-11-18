@@ -97,6 +97,12 @@ in
     keybindings = import ../kitty/kitty-keybinds.nix;
   };
 
+  programs.starship = {
+    enable = true;
+    enableBashIntegration = true;
+    settings = import ../starship/starship-cfg.nix;
+  };
+
   services.ollama = {
     enable = true;
     acceleration = "cuda";
@@ -109,10 +115,17 @@ in
     enable = true;
     backend = "glx";
     vSync = true;
+
     settings = {
+      blur-background = true;
+      blur-background-fixed = true;
+
+      blur = {
+        method = "dual_kawase";
+        strength = 4;
+      };
+
       corner-radius = 0;
-      shadow = true;
-      shadow-opacity = 0.5;
     };
   };
 

@@ -20,6 +20,15 @@
   networking.hostName = "nixos-aki";
   networking.networkmanager.enable = true;
 
+  systemd.services.battery-charge-limit = {
+    description = "Set battery charging limit to 80%";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.bash}/bin/bash -c 'echo 80 > /sys/class/power_supply/BAT1/charge_control_end_threshold'";
+    };
+  };
+
   time.timeZone = "Asia/Almaty";
 
   services.xserver = {
@@ -95,6 +104,7 @@
     lm_sensors
     stress-ng
     cloudflare-warp
+    brightnessctl
   ];
 
   systemd.targets.multi-user.wants = [ "warp-svc.service" ];
@@ -105,8 +115,7 @@
   };
 
   fonts.packages = with pkgs; [
-    nerd-fonts.profont
-    nerd-fonts.bigblue-terminal
+    nerd-fonts.mononoki
   ];
 
   nix.settings.experimental-features = [

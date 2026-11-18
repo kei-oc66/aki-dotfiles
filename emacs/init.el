@@ -1,4 +1,4 @@
-;;; init.el --- -*- lexical-binding: t; -*-
+;;; .el --- -*- lexical-binding: t; -*-
 
 ;; Redirect native compilation cache and auto-saves away from ~/.emacs.d
 (setq warning-minimum-level :error)
@@ -6,60 +6,92 @@
 (setq inhibit-startup-screen t)
 
 ;; --- Transparency ---
-;; (set-frame-parameter (selected-frame) 'alpha '(85 . 85))
-;; (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
+ (set-frame-parameter (selected-frame) 'alpha '(85 . 85))
+ (add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
 ;;; Remove GUI decorations globally
 (tool-bar-mode -1)
 (menu-bar-mode -1)
 (scroll-bar-mode -1)
+
 (add-to-list 'default-frame-alist '(undecorated . t))
 
 (setq ring-bell-function 'ignore)
 (setq visible-bell nil)
-(electric-pair-mode 1)
 
 ;; --- Theme Configuration ---
 (require 'doom-themes)
-(load-theme 'doom-meltbus t)
+
+;; Load white theme by default
+(load-theme 'doom-gruvbox t)
+
+;; Theme switching
+(defun my/load-dark-theme ()
+  "Load the Doom Meltbus dark theme."
+  (interactive)
+  (mapc #'disable-theme custom-enabled-themes)
+  (load-theme 'doom-gruvbox t))
+
+(defun my/load-light-theme ()
+  "Load the Doom Flatwhite light theme."
+  (interactive)
+  (mapc #'disable-theme custom-enabled-themes)
+  (load-theme 'doom-gruvbox-light t))
+
+;; --- Modeline ---
 (require 'doom-modeline)
 (doom-modeline-mode 1)
-(display-time-mode 1)
-(display-battery-mode 1)
 
 (set-face-attribute 'default nil
-                    :family "BigBlueTermPlus Nerd Font Mono" :height 160)
+                    :family "Mononoki Nerd Font Mono"
+                    :height 190)
 
 (setq create-lockfiles nil)
 
-;; --- fido mode ---
+;; --- Fido mode ---
 (fido-mode 1)
+(electric-pair-mode 1)
 
-;; --- tabs ---
+;; --- Tabs ---
 (global-tab-line-mode 1)
 
-(set-face-attribute 'tab-line nil
-                    :background (doom-color 'bg-alt) :box nil)
-(set-face-attribute 'tab-line-tab-inactive nil
-                    :background (doom-color 'bg-alt)
-                    :foreground (doom-color 'base5) :box nil)
-(set-face-attribute 'tab-line-tab-current nil
-                    :background (doom-color 'bg)
-                    :foreground (doom-color 'blue)
-                    :weight 'bold :box nil)
+(defun my/update-tab-line-faces ()
+  "Update tab-line colors according to the current Doom theme."
+  (set-face-attribute 'tab-line nil
+                      :background (doom-color 'bg-alt)
+                      :box nil)
 
-(global-set-key (kbd "s-k") 'tab-line-switch-to-next-tab)
-(global-set-key (kbd "s-j") 'tab-line-switch-to-prev-tab)
-(global-set-key (kbd "s-q") 'kill-current-buffer)
+  (set-face-attribute 'tab-line-tab-inactive nil
+                      :background (doom-color 'bg-alt)
+                      :foreground (doom-color 'base5)
+                      :box nil)
 
+  (set-face-attribute 'tab-line-tab-current nil
+                      :background (doom-color 'bg)
+                      :foreground (doom-color 'blue)
+                      :weight 'bold
+                      :box nil))
+
+(add-hook 'enable-theme-functions
+          (lambda (&rest _)
+            (my/update-tab-line-faces)))
+
+(my/update-tab-line-faces)
+
+(global-set-key (kbd "s-k") #'tab-line-switch-to-next-tab)
+(global-set-key (kbd "s-j") #'tab-line-switch-to-prev-tab)
+(global-set-key (kbd "s-q") #'kill-current-buffer)
+
+;; --- ANSI colors ---
 (require 'ansi-color)
-(add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
+(add-hook 'compilation-filter-hook
+          #'ansi-color-compilation-filter)
 
-;; --- compile ---
-;; Default for meson projects. Unreal projects override this in their own
-;; .dir-locals.el:  ((nil . ((compile-command . "uebuild"))))
-(setq project-vc-extra-root-markers '("meson.build" "*.uproject"))
-(setq compile-command "meson compile -C out/build")
+;; --- Compile ---
+;; Default for Meson projects. Unreal projects override this in their
+;; .dir-locals.el: ((nil . ((compile-command . "uebuild"))))
+(setq project-vc-extra-root-markers '("meson.build" "*.uproject" "Makefile"))
+(setq compile-command "make")
 
 (global-set-key (kbd "C-c c") #'project-compile)
 (global-set-key (kbd "C-c r") #'recompile)
@@ -71,8 +103,10 @@
 
 ;; --- Evil mode ---
 (setq evil-want-keybinding nil)
+
 (require 'evil)
 (evil-mode 1)
+
 (require 'evil-collection)
 (evil-collection-init)
 
@@ -81,7 +115,7 @@
 
 ;; --- Which-key ---
 (require 'which-key)
-(which-key-mode)
+(which-key-mode 1)
 
 ;; --- Vertico ---
 (require 'vertico)
@@ -93,64 +127,83 @@
 
 ;; --- Orderless ---
 (require 'orderless)
+
 (setq completion-styles '(orderless basic)
       completion-category-defaults nil
-      completion-category-overrides '((file (styles partial-completion))))
+      completion-category-overrides
+      '((file (styles partial-completion))))
 
 ;; --- Consult ---
 (require 'consult)
-(global-set-key (kbd "C-s") 'consult-line)
-(global-set-key (kbd "C-x b") 'consult-buffer)
-(global-set-key (kbd "M-y") 'consult-yank-pop)
-(global-set-key (kbd "C-c h") 'consult-history)
-(global-set-key (kbd "C-c m") 'consult-mode-command)
-(global-set-key (kbd "C-c f") 'consult-find)
-(global-set-key (kbd "C-c g") 'consult-ripgrep)
+
+(global-set-key (kbd "C-s") #'consult-line)
+(global-set-key (kbd "C-x b") #'consult-buffer)
+(global-set-key (kbd "M-y") #'consult-yank-pop)
+(global-set-key (kbd "C-c h") #'consult-history)
+(global-set-key (kbd "C-c m") #'consult-mode-command)
+(global-set-key (kbd "C-c f") #'consult-find)
+(global-set-key (kbd "C-c g") #'consult-ripgrep)
 
 ;; --- Misc ---
 (require 'rainbow-delimiters)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
+
 (setq make-backup-files nil)
 
 ;; --- Nix ---
 (require 'nix-mode)
-(add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-mode))
+
+(add-to-list 'auto-mode-alist
+             '("\\.nix\\'" . nix-mode))
+
 (add-hook 'nix-mode-hook
           (lambda ()
-            (add-hook 'before-save-hook #'nix-format-buffer nil t)))
+            (add-hook 'before-save-hook
+                      #'nix-format-buffer nil t)))
+
 (setq nix-nixfmt-bin "nixfmt-wrapper")
 
 ;; --- Envrc ---
 (envrc-global-mode +1)
 
 ;; --- Eglot ---
-(add-hook 'c-mode-hook 'eglot-ensure)
-(add-hook 'c++-mode-hook 'eglot-ensure)
+(add-hook 'c-mode-hook #'eglot-ensure)
+(add-hook 'c++-mode-hook #'eglot-ensure)
+
 (setq eglot-autoreconnect t)
 
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
-               '((c-mode c++-mode) . ("clangd"
-                                      "--header-insertion=never"
-                                      "--background-index"
-                                      "--clang-tidy=false"
-                                      "-j=2"))))
+               '((c-mode c++-mode)
+                 . ("clangd"
+                    "--header-insertion=never"
+                    "--background-index"
+                    "--clang-tidy=false"
+                    "-j=2"))))
 
 (with-eval-after-load 'eglot
-  (evil-define-key 'normal eglot-mode-map (kbd "gd") 'xref-find-definitions)
-  (evil-define-key 'normal eglot-mode-map (kbd "gD") 'eglot-find-declaration))
+  (evil-define-key 'normal eglot-mode-map
+    (kbd "gd") #'xref-find-definitions)
+
+  (evil-define-key 'normal eglot-mode-map
+    (kbd "gD") #'eglot-find-declaration))
 
 ;; --- Flymake ---
 (setq flymake-fringe-indicator-position nil)
 
 (custom-set-faces
- '(flymake-error ((t (:underline (:style wave :color "red")))))
- '(flymake-warning ((t (:underline (:style wave :color "orange")))))
- '(flymake-note ((t (:underline (:style wave :color "cyan"))))))
+ '(flymake-error
+   ((t (:underline (:style wave :color "red")))))
+ '(flymake-warning
+   ((t (:underline (:style wave :color "orange")))))
+ '(flymake-note
+   ((t (:underline (:style wave :color "cyan"))))))
 
 ;; --- Corfu ---
 (require 'corfu)
+
 (global-corfu-mode 1)
+
 (setq corfu-auto t
       corfu-auto-delay 0.1
       corfu-auto-prefix 1)
@@ -160,13 +213,17 @@
 
 ;; --- Haskell ---
 (require 'haskell-mode)
+
 (add-hook 'haskell-mode-hook #'eglot-ensure)
+
 (add-hook 'haskell-mode-hook
           (lambda ()
-            (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
+            (add-hook 'before-save-hook
+                      #'eglot-format-buffer nil t)))
 
 ;; --- Eat terminal ---
 (require 'eat)
+
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
 
 ;; --- Windows ---
@@ -184,8 +241,19 @@
       (progn
         (set-window-configuration my/saved-window-config)
         (setq my/saved-window-config nil))
-    (setq my/saved-window-config (current-window-configuration))
+    (setq my/saved-window-config
+          (current-window-configuration))
     (delete-other-windows)))
+
+(require 'avy)
+(define-key evil-normal-state-map (kbd "s") #'avy-goto-char-timer)
+(define-key evil-visual-state-map (kbd "s") #'avy-goto-char-timer)
+
+(require 'evil-surround)
+(global-evil-surround-mode 1)
+
+(require 'evil-commentary)
+(evil-commentary-mode 1)
 
 ;; --- Treemacs ---
 ;; Project root comes from project.el (see project-vc-extra-root-markers).
@@ -197,12 +265,14 @@
 ;; --- Leader keys ---
 (use-package general
   :config
+
   (general-create-definer my/leader
     :states '(normal visual motion)
     :keymaps 'override
     :prefix "SPC")
 
   (my/leader
+    ;; Windows
     "w"   '(:ignore t :which-key "window")
     "w h" '(split-window-below :which-key "split horizontal")
     "w v" '(split-window-right :which-key "split vertical")
@@ -210,26 +280,36 @@
     "w o" '(my/toggle-maximize-window :which-key "maximize/restore")
     "w d" '(delete-window :which-key "close window")
     "w u" '(winner-undo :which-key "undo layout")
+
+    ;; Toggle
     "t"   '(:ignore t :which-key "toggle")
     "t t" '(treemacs-add-and-display-current-project-exclusively
             :which-key "treemacs project")
-    "t e" '(treemacs :which-key "toggle treemacs")))
+    "t e" '(treemacs :which-key "toggle treemacs")
 
+    ;; Themes
+    "t d" '(my/load-dark-theme :which-key "dark theme")
+    "t l" '(my/load-light-theme :which-key "light theme")))
+
+;; --- C/C++ indentation ---
 (defun my/cpp-tabs ()
   (setq-local indent-tabs-mode t
               tab-width 4
               c-basic-offset 4
               evil-shift-width 4)
+
   (c-set-offset 'innamespace 0)
+
   (add-hook 'before-save-hook
-            (lambda () (when (eglot-managed-p) (eglot-format-buffer)))
+            (lambda ()
+              (when (eglot-managed-p)
+                (eglot-format-buffer)))
             nil t))
 
 (add-hook 'c-mode-hook #'my/cpp-tabs)
 (add-hook 'c++-mode-hook #'my/cpp-tabs)
 
-(require 'csharp-mode)
-
+;; --- C# ---
 (add-hook 'csharp-mode-hook #'eglot-ensure)
 
 (with-eval-after-load 'eglot

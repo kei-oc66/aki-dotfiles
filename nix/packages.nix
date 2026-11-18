@@ -4,9 +4,12 @@ with pkgs;
 [
   vim
   wget
+  autotiling
   tree
   ripgrep
+  gcc
   fzf
+  kdePackages.okular
   btop
   tmux
   telegram-desktop
