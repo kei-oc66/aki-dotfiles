@@ -12,6 +12,7 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 6;
 
   boot.blacklistedKernelModules = [ "mt7921e" ];
   boot.kernelModules = [ "rtl8xxxu" ];
@@ -31,6 +32,7 @@
 
   time.timeZone = "Asia/Almaty";
 
+  # i3
   services.xserver = {
     enable = true;
     autoRepeatDelay = 200;
@@ -39,12 +41,26 @@
       "amdgpu"
       "nvidia"
     ];
-    windowManager.i3.enable = true;
-    desktopManager.xterm.enable = false;
   };
 
+  # KDE Plasma
+  services.desktopManager.plasma6.enable = true;
+
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    konsole
+    elisa
+    kate
+    khelpcenter
+    okular
+    ark
+    spectacle
+    plasma-browser-integration
+    krdp
+  ];
+
   services.journald.extraConfig = "Storage=persistent";
-  services.displayManager.ly.enable = true;
+  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm.wayland.enable = true;
   services.asusd.enable = true;
   services.cloudflare-warp.enable = true;
 
@@ -77,14 +93,14 @@
     };
   };
 
-  fileSystems."/mnt/usb2" = {
-    device = "/dev/disk/by-uuid/af906910-cccb-4420-bb30-8f206055e31a";
-    fsType = "ext4";
-    options = [ "nofail" ];
-  };
+  #fileSystems."/mnt/usb2" = {
+  #  device = "/dev/disk/by-uuid/af906910-cccb-4420-bb30-8f206055e31a";
+  #  fsType = "ext4";
+  #  options = [ "nofail" ];
+  #};
 
-  systemd.services.ollama.after = [ "mnt-usb2.mount" ];
-  systemd.services.ollama.wants = [ "mnt-usb2.mount" ];
+  #systemd.services.ollama.after = [ "mnt-usb2.mount" ];
+  #systemd.services.ollama.wants = [ "mnt-usb2.mount" ];
 
   users.users.aki = {
     isNormalUser = true;
@@ -106,6 +122,8 @@
     cloudflare-warp
     brightnessctl
   ];
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   systemd.targets.multi-user.wants = [ "warp-svc.service" ];
 

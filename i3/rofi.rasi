@@ -1,30 +1,37 @@
-/* Retro monochrome Rofi */
+/* Gruvbox dark Rofi */
 
 configuration {
     modi: "drun";
     show-icons: false;
     display-drun: "RUN";
     drun-display-format: "{name}";
-    font: "BigBlueTermPlus Nerd Font Mono 14";
+    font: "Mononoki Nerd Font Mono 16";
     terminal: "kitty";
 }
 
 * {
-    background-color: #000000;
-    text-color: #ffffff;
-    border-color: #888888;
-    selected-normal-background: #ffffff;
-    selected-normal-foreground: #000000;
-    selected-active-background: #222222;
-    selected-active-foreground: #ffffff;
-    selected-urgent-background: #888888;
-    selected-urgent-foreground: #000000;
+    bg:     #282828;
+    fg:     #ebdbb2;
+    gray:   #665c54;
+    dark:   #1d2021;
+    accent: #d79921;
+    red:    #fb4934;
+
+    background-color: @bg;
+    text-color: @fg;
+    border-color: @gray;
+    selected-normal-background: @accent;
+    selected-normal-foreground: @bg;
+    selected-active-background: @dark;
+    selected-active-foreground: @fg;
+    selected-urgent-background: @red;
+    selected-urgent-foreground: @bg;
 }
 
 window {
     width: 42%;
     border: 3px;
-    border-color: #ffffff;
+    border-color: @accent;
     border-radius: 0px;
     padding: 16px;
     location: center;
@@ -32,35 +39,35 @@ window {
 }
 
 mainbox {
-    background-color: #000000;
+    background-color: @bg;
     spacing: 12px;
     children: [ inputbar, listview ];
 }
 
 inputbar {
-    background-color: #000000;
-    text-color: #ffffff;
+    background-color: @bg;
+    text-color: @fg;
     border: 0px 0px 2px 0px;
-    border-color: #888888;
+    border-color: @gray;
     padding: 8px;
     children: [ prompt, entry ];
 }
 
 prompt {
-    background-color: #000000;
-    text-color: #888888;
+    background-color: @bg;
+    text-color: @accent;
     padding: 0px 8px 0px 0px;
 }
 
 entry {
-    background-color: #000000;
-    text-color: #ffffff;
+    background-color: @bg;
+    text-color: @fg;
     placeholder: "Search...";
-    placeholder-color: #888888;
+    placeholder-color: @gray;
 }
 
 listview {
-    background-color: #000000;
+    background-color: @bg;
     lines: 8;
     columns: 1;
     fixed-height: false;
@@ -69,14 +76,14 @@ listview {
 }
 
 element {
-    background-color: #000000;
-    text-color: #ffffff;
+    background-color: @bg;
+    text-color: @fg;
     padding: 8px;
 }
 
 element selected {
-    background-color: #ffffff;
-    text-color: #000000;
+    background-color: @accent;
+    text-color: @bg;
 }
 
 element-text {

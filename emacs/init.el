@@ -14,29 +14,10 @@
 (menu-bar-mode -1)
 (scroll-bar-mode -1)
 
-(add-to-list 'default-frame-alist '(undecorated . t))
-
 (setq ring-bell-function 'ignore)
 (setq visible-bell nil)
 
-;; --- Theme Configuration ---
-(require 'doom-themes)
-
-;; Load white theme by default
-(load-theme 'doom-gruvbox t)
-
-;; Theme switching
-(defun my/load-dark-theme ()
-  "Load the Doom Meltbus dark theme."
-  (interactive)
-  (mapc #'disable-theme custom-enabled-themes)
-  (load-theme 'doom-gruvbox t))
-
-(defun my/load-light-theme ()
-  "Load the Doom Flatwhite light theme."
-  (interactive)
-  (mapc #'disable-theme custom-enabled-themes)
-  (load-theme 'doom-gruvbox-light t))
+(load-theme 'molokai t)
 
 ;; --- Modeline ---
 (require 'doom-modeline)
@@ -56,19 +37,20 @@
 (global-tab-line-mode 1)
 
 (defun my/update-tab-line-faces ()
-  "Update tab-line colors according to the current Doom theme."
+  "Update tab-line colors to match the Molokai theme."
   (set-face-attribute 'tab-line nil
-                      :background (doom-color 'bg-alt)
+                      :background "#1B1D1E"
+                      :foreground "#F8F8F2"
                       :box nil)
 
   (set-face-attribute 'tab-line-tab-inactive nil
-                      :background (doom-color 'bg-alt)
-                      :foreground (doom-color 'base5)
+                      :background "#272822"
+                      :foreground "#75715E"
                       :box nil)
 
   (set-face-attribute 'tab-line-tab-current nil
-                      :background (doom-color 'bg)
-                      :foreground (doom-color 'blue)
+                      :background "#1B1D1E"
+                      :foreground "#A6E22E"
                       :weight 'bold
                       :box nil))
 
@@ -90,7 +72,7 @@
 ;; --- Compile ---
 ;; Default for Meson projects. Unreal projects override this in their
 ;; .dir-locals.el: ((nil . ((compile-command . "uebuild"))))
-(setq project-vc-extra-root-markers '("meson.build" "*.uproject" "Makefile"))
+(setq project-vc-extra-root-markers '("meson.options" "*.uproject" "Makefile"))
 (setq compile-command "make")
 
 (global-set-key (kbd "C-c c") #'project-compile)

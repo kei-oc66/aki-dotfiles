@@ -53,28 +53,16 @@ in
   programs.bash = {
     enable = true;
     sessionVariables = {
-      OLLAMA_MODELS = "/mnt/usb2/ollama-models";
+      #OLLAMA_MODELS = "/mnt/usb2/ollama-models";
     };
     initExtra = builtins.readFile ../bash/extra.sh + "\n" + builtins.readFile ../bash/aliases.sh;
   };
-
-  xsession.enable = true;
-
-  xsession.windowManager.i3 = {
-    enable = true;
-    config = null;
-    extraConfig = builtins.readFile ../i3/config;
-  };
-
-  home.file.".config/i3status/config".source = ../i3/status.conf;
-
-  home.file.".config/rofi/config.rasi".source = ../i3/rofi.rasi;
 
   home.packages = (import ./packages.nix { inherit pkgs inputs; }) ++ ueScripts;
 
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-gtk;
+    package = pkgs.emacs-pgtk;
     extraPackages = import ../emacs/emacs-pkgs.nix;
   };
 
@@ -103,36 +91,13 @@ in
     settings = import ../starship/starship-cfg.nix;
   };
 
-  services.ollama = {
-    enable = true;
-    acceleration = "cuda";
-    environmentVariables = {
-      OLLAMA_MODELS = "/mnt/usb2/ollama-models";
-    };
-  };
-
-  services.picom = {
-    enable = true;
-    backend = "glx";
-    vSync = true;
-
-    settings = {
-      blur-background = true;
-      blur-background-fixed = true;
-
-      blur = {
-        method = "dual_kawase";
-        strength = 4;
-      };
-
-      corner-radius = 0;
-    };
-  };
-
-  xdg.configFile."yazi" = {
-    source = ../yazi;
-    recursive = true;
-  };
+  #services.ollama = {
+  #  enable = true;
+  #  acceleration = "cuda";
+  #  environmentVariables = {
+  #    OLLAMA_MODELS = "/mnt/usb2/ollama-models";
+  #  };
+  #};
 
   programs.fastfetch = {
     enable = true;

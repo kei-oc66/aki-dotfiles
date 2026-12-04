@@ -1,13 +1,5 @@
 set $mod Mod1
 
-# colors
-set $bg #251D2F
-set $fg #c4b8d3
-set $gray #7A619A
-set $dark #1A1521
-set $purple #9783b1
-set $red #ff6c6b
-
 # font
 font pango:Mononoki Nerd Font Mono 16
 
@@ -22,17 +14,8 @@ hide_edge_borders none
 gaps inner 1
 gaps outer 1
 
-# class             border  background text    indicator child_border
-client.focused            $purple $bg        $fg     $red     $purple
-client.unfocused          $gray   $dark      $fg     $dark     $gray
-client.focused_inactive   $gray   $dark      $fg     $dark     $gray
-client.urgent             $red    $red       $bg     $red      $red
-client.placeholder        $dark   $bg        $gray   $dark     $dark
-client.background         $bg
-
 # startup
 exec --no-startup-id unclutter --timeout 3
-exec --no-startup-id feh --bg-fill ~/Pictures/wallpapers/wallpaper.png
 exec_always --no-startup-id autotiling
 
 # system
@@ -90,11 +73,11 @@ bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
 
 # ws aliases
-set $ws1 "1: TERM"
-set $ws2 "2: WEB"
-set $ws3 "3: CODE"
-set $ws4 "4: SYS"
-set $ws5 "5: MISC"
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
 
 assign [class="^firefox$"] $ws2
 
@@ -158,16 +141,4 @@ bar {
     position bottom
     status_command i3status -c ~/.config/i3status/config
     font pango:Mononoki Nerd Font Mono 14
-
-    colors {
-    background $bg
-    statusline $fg
-    separator $gray
-
-    focused_workspace  $purple $purple $bg
-    active_workspace   $dark   $dark   $fg
-    inactive_workspace $bg     $bg     $gray
-    urgent_workspace   $red    $red    $bg
-    }
-
 }

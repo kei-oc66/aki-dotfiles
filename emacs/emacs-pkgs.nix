@@ -29,4 +29,5 @@ epkgs: with epkgs; [
   avy
   evil-surround
   evil-commentary
+  molokai-theme
 ]

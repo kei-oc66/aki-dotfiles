@@ -4,7 +4,6 @@ with pkgs;
 [
   vim
   wget
-  autotiling
   tree
   ripgrep
   gcc
@@ -14,30 +13,18 @@ with pkgs;
   tmux
   telegram-desktop
   direnv
-  feh
-  rofi
   clang-tools
   krita
   blender
   wiremix
-  librewolf
   haskell-language-server
   ormolu
   ghc
-  sxiv
-  yazi
-  mupdf
   vlc
-  betterlockscreen
   yt-dlp
-  ani-cli
-  mpv
   (writeShellScriptBin "nixfmt-wrapper" ''
     exec ${nixfmt-rfc-style}/bin/nixfmt - "$@"
   '')
-  nautilus
-  globe-cli
-  libreoffice
   firefox
   qbittorrent
   zig
@@ -46,7 +33,6 @@ with pkgs;
   cloudflare-warp
   steam
   prismlauncher
-  xclip
   flameshot
   obs-studio
   (
@@ -65,6 +51,5 @@ with pkgs;
   )
   csharp-ls
   dotnet-sdk
-  unclutter-xfixes
-  xkb-switch
+  jetbrains.rider
 ]
