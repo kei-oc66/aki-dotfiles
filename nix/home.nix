@@ -37,6 +37,11 @@ let
   '';
 in
 {
+
+  imports = [
+    ./modules/flake-update.nix
+  ];
+
   home.username = "aki";
   home.homeDirectory = "/home/aki";
   programs.git = {

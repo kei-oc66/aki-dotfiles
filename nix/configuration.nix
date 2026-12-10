@@ -15,7 +15,10 @@
   boot.loader.systemd-boot.configurationLimit = 6;
 
   boot.blacklistedKernelModules = [ "mt7921e" ];
-  boot.kernelModules = [ "rtl8xxxu" ];
+  boot.kernelModules = [
+    "rtl8xxxu"
+    "uintput"
+  ];
   hardware.enableRedistributableFirmware = true;
 
   networking.hostName = "nixos-aki";
@@ -62,7 +65,7 @@
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.asusd.enable = true;
-  services.cloudflare-warp.enable = true;
+  #services.cloudflare-warp.enable = true;
 
   hardware.graphics = {
     enable = true;
@@ -107,6 +110,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "input"
     ];
     shell = pkgs.bash;
   };
@@ -114,14 +118,47 @@
   programs.bash.enable = true;
   programs.i3lock.enable = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   environment.systemPackages = with pkgs; [
     pciutils
     asusctl
     lm_sensors
     stress-ng
-    cloudflare-warp
     brightnessctl
   ];
+
+  hardware.opentabletdriver.enable = true;
+
+  systemd.user.services.opentabletdriver = {
+    unitConfig = {
+      After = "graphical-session.target";
+      ConditionEnvironment = [
+        "|WAYLAND_DISPLAY"
+        "|DISPLAY"
+      ];
+    };
+
+    serviceConfig = {
+      ExecStartPre = lib.mkForce (
+        pkgs.writeShellScript "otd-wait-for-display" ''
+          if [[ "$USER" = "gdm-greeter"* ||
+                ( "$XDG_SESSION_TYPE" = "wayland" && -z "$WAYLAND_DISPLAY" ) ]]; then
+            exit 1
+          fi
+        ''
+      );
+
+      RestartSec = "3s";
+    };
+  };
+
+  services.udev.extraRules = ''
+    KERNEL=="uinput", GROUP="input", MODE="0660"
+  '';
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

@@ -18,6 +18,7 @@ with pkgs;
   blender
   wiremix
   haskell-language-server
+  p7zip
   ormolu
   ghc
   vlc
@@ -30,7 +31,6 @@ with pkgs;
   zig
   zls
   aseprite
-  cloudflare-warp
   steam
   prismlauncher
   flameshot
@@ -50,6 +50,9 @@ with pkgs;
     })
   )
   csharp-ls
-  dotnet-sdk
-  jetbrains.rider
+  dotnet-sdk_10
+  appimage-run
+  itch
+  steam-run
+  rofi
 ]
