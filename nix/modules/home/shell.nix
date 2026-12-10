@@ -9,9 +9,7 @@
     };
 
     initExtra =
-      builtins.readFile ../../../bash/extra.sh
-      + "\n"
-      + builtins.readFile ../../../bash/aliases.sh;
+      builtins.readFile ../../../bash/extra.sh + "\n" + builtins.readFile ../../../bash/aliases.sh;
   };
 
   programs.starship = {
