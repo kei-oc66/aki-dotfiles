@@ -39,7 +39,8 @@ in
 {
 
   imports = [
-    ./modules/flake-update.nix
+    ./modules/home/flake-update.nix
+    ./modules/home/shell.nix
   ];
 
   home.username = "aki";
@@ -54,14 +55,6 @@ in
   };
 
   home.stateVersion = "26.05";
-
-  programs.bash = {
-    enable = true;
-    sessionVariables = {
-      #OLLAMA_MODELS = "/mnt/usb2/ollama-models";
-    };
-    initExtra = builtins.readFile ../bash/extra.sh + "\n" + builtins.readFile ../bash/aliases.sh;
-  };
 
   home.packages = (import ./packages.nix { inherit pkgs inputs; }) ++ ueScripts;
 
@@ -90,12 +83,6 @@ in
     keybindings = import ../kitty/kitty-keybinds.nix;
   };
 
-  programs.starship = {
-    enable = true;
-    enableBashIntegration = true;
-    settings = import ../starship/starship-cfg.nix;
-  };
-
   #services.ollama = {
   #  enable = true;
   #  acceleration = "cuda";
@@ -103,33 +90,5 @@ in
   #    OLLAMA_MODELS = "/mnt/usb2/ollama-models";
   #  };
   #};
-
-  programs.fastfetch = {
-    enable = true;
-
-    settings = {
-      logo = {
-        type = "small";
-        source = "nixos";
-        padding = {
-          right = 1;
-        };
-      };
-
-      display.separator = "  ";
-
-      modules = [
-        "title"
-        "separator"
-        "os"
-        "kernel"
-        "uptime"
-        "shell"
-        "terminal"
-        "cpu"
-        "memory"
-      ];
-    };
-  };
 
 }
