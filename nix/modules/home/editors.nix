@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, dotfilesDir, ... }:
 
 {
   programs.emacs = {
@@ -12,4 +12,11 @@
     startWithUserSession = "graphical";
     client.enable = true;
   };
+
+  programs.neovim = {
+    enable = true;
+    package = pkgs.neovim;
+  };
+
+  xdg.configFile."nvim".source = "${dotfilesDir}/editors/neovim";
 }
