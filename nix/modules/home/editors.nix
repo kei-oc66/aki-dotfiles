@@ -1,4 +1,4 @@
-{ pkgs, dotfilesDir, ... }:
+{ pkgs, config, ... }:
 
 {
   programs.emacs = {
@@ -13,10 +13,9 @@
     client.enable = true;
   };
 
-  programs.neovim = {
-    enable = true;
-    package = pkgs.neovim;
+  home.packages = import ../../../editors/neovim/nvim-pkgs.nix {
+    inherit pkgs;
   };
-
-  xdg.configFile."nvim".source = "${dotfilesDir}/editors/neovim";
+  xdg.configFile."nvim".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/editors/neovim";
 }
