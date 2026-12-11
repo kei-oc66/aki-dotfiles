@@ -3,7 +3,7 @@
 {
   programs.kitty = {
     enable = true;
-    settings = import ../../../kitty/kitty-cfg.nix;
-    keybindings = import ../../../kitty/kitty-keybinds.nix;
+    settings = import ../../../terminals/kitty/kitty-cfg.nix;
+    keybindings = import ../../../terminals/kitty/kitty-keybinds.nix;
   };
 }

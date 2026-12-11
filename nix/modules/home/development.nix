@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, dotfilesDir, ... }:
 
 let
   ueScript =
@@ -19,7 +19,7 @@ let
         "$HOME/UnrealEngine/Engine/Build/BatchFiles/RunUBT.sh" \
         ${ubtArgs})
 
-      exec nix run "$HOME/.aki-dotfiles/nix#unrealFHS" -- -c "$cmd"
+      exec nix run "${dotfilesDir}/nix#unrealFHS" -- -c "$cmd"
     '';
 
   ueScripts = [

@@ -1,8 +1,9 @@
 {
   pkgs ? import <nixpkgs> { },
+  dotfilesDir,
 }:
 let
-  unrealFHS = import ./devshells/unreal.nix { inherit pkgs; };
+  unrealFHS = import ./devshells/unreal.nix { inherit pkgs dotfilesDir; };
   vulkanEnv = import ./devshells/vulkan.nix { inherit pkgs; };
   cLangEnv = import ./devshells/c.nix { inherit pkgs; };
   javaEnv = import ./devshells/java.nix { inherit pkgs; };

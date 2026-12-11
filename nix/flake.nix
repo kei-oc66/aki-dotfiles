@@ -24,12 +24,13 @@
     }:
     let
       system = "x86_64-linux";
+      dotfilesDir = "$HOME/.aki-dotfiles";
       pkgs = import nixpkgs { inherit system; };
       riderPkgs = import inputs.nixpkgs-rider {
         inherit system;
         config.allowUnfree = true;
       };
-      shells = import ./shell.nix { inherit pkgs; };
+      shells = import ./shell.nix { inherit pkgs dotfilesDir; };
     in
     {
       nixosConfigurations.nixos-aki = nixpkgs.lib.nixosSystem {
@@ -49,6 +50,8 @@
 
           {
             home-manager = {
+              extraSpecialArgs = { inherit dotfilesDir; };
+
               useGlobalPkgs = true;
               useUserPackages = true;
 

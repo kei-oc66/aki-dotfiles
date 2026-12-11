@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, dotfilesDir, ... }:
 
 pkgs.buildFHSEnv {
   name = "unreal-build-env";
@@ -53,5 +53,5 @@ pkgs.buildFHSEnv {
       libxrender
     ];
 
-  runScript = "bash --rcfile <(echo 'source ~/.aki-dotfiles/bash/extra.sh; PS1=\"(unreal-fhs) \\u@\\h:\\w\\$ \"')";
+  runScript = ''bash --rcfile <(echo 'source "${dotfilesDir}/shells/bash/extra.sh"; PS1="(unreal-fhs) \u@\h:\w\$ "')'';
 }

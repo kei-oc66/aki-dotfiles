@@ -1,3 +1,5 @@
+UE_ENGINE="$HOME/UnrealEngine"
+
 unreal() {
     local project=""
     [ -n "$1" ] && project=$(realpath "$1")
@@ -36,8 +38,6 @@ gomode() {
         ;;
     esac
 }
-
-UE_ENGINE="$HOME/UnrealEngine"
 
 uebuild() {
     local proj=$(ls "$PWD"/*.uproject | head -n1)

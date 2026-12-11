@@ -1,23 +1,19 @@
-{ ... }:
+{ dotfilesDir, ... }:
 
 {
   programs.bash = {
     enable = true;
 
-    sessionVariables = {
-      # OLLAMA_MODELS = "/mnt/usb2/ollama-models";
-    };
-
     initExtra = ''
-      source "$HOME/.aki-dotfiles/bash/extra.sh"
-      source "$HOME/.aki-dotfiles/bash/aliases.sh"
+      source "${dotfilesDir}/shells/bash/extra.sh"
+      source "${dotfilesDir}/shells/bash/aliases.sh"
     '';
   };
 
   programs.starship = {
     enable = true;
     enableBashIntegration = true;
-    settings = import ../../../starship/starship-cfg.nix;
+    settings = import ../../../shells/starship/starship-cfg.nix;
   };
 
   programs.fastfetch = {

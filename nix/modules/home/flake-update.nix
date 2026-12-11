@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, dotfilesDir, ... }:
 
 let
   updateFlake = pkgs.writeShellScript "update-flake" ''
@@ -24,7 +24,7 @@ let
 
     ${pkgs.nix}/bin/nix \
       --extra-experimental-features "nix-command flakes" \
-      flake update "$HOME/.aki-dotfiles/nix"
+      flake update "${dotfilesDir}/nix"
 
     # Record only successful updates.
     touch "$marker"

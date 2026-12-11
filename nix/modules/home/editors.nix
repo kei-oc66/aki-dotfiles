@@ -4,7 +4,7 @@
   programs.emacs = {
     enable = true;
     package = pkgs.emacs-pgtk;
-    extraPackages = import ../../../emacs/emacs-pkgs.nix;
+    extraPackages = import ../../../editors/emacs/emacs-pkgs.nix;
   };
 
   services.emacs = {
