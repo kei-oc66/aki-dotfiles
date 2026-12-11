@@ -40,6 +40,7 @@
             nixpkgs.overlays = [
               (final: prev: {
                 asusctl = inputs.nixpkgs-unstable.legacyPackages.${system}.asusctl;
+                rom = inputs.nixpkgs-unstable.legacyPackages.${system}.rom;
               })
             ];
           }

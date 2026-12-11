@@ -11,4 +11,6 @@ with pkgs;
   wiremix
   p7zip
   yt-dlp
+  dix
+  rom
 ]

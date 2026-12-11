@@ -30,4 +30,5 @@ epkgs: with epkgs; [
   evil-surround
   evil-commentary
   molokai-theme
+  which-key
 ]

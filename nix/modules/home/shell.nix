@@ -8,8 +8,10 @@
       # OLLAMA_MODELS = "/mnt/usb2/ollama-models";
     };
 
-    initExtra =
-      builtins.readFile ../../../bash/extra.sh + "\n" + builtins.readFile ../../../bash/aliases.sh;
+    initExtra = ''
+      source "$HOME/.aki-dotfiles/bash/extra.sh"
+      source "$HOME/.aki-dotfiles/bash/aliases.sh"
+    '';
   };
 
   programs.starship = {
