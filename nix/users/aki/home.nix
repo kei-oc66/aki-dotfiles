@@ -1,0 +1,18 @@
+{ pkgs, ... }:
+
+{
+  imports = [
+    ../../modules/home/flake-update.nix
+    ../../modules/home/shell.nix
+    ../../modules/home/development.nix
+    ../../modules/home/editors.nix
+    ../../modules/home/terminal.nix
+    ../../modules/home/git.nix
+  ];
+
+  home.username = "aki";
+  home.homeDirectory = "/home/aki";
+  home.stateVersion = "26.05";
+
+  home.packages = import ../../packages.nix { inherit pkgs; };
+}

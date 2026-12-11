@@ -13,12 +13,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    spotatui = {
-      url = "github:LargeModGames/spotatui";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixpkgs-esp-dev.url = "github:mirrexagon/nixpkgs-esp-dev";
   };
 
   outputs =
@@ -49,7 +43,7 @@
               })
             ];
           }
-          ./configuration.nix
+          ./hosts/nixos-aki
           home-manager.nixosModules.home-manager
 
           {
@@ -58,7 +52,7 @@
               useUserPackages = true;
 
               users.aki = {
-                imports = [ ./home.nix ];
+                imports = [ ./users/aki/home.nix ];
 
                 home.packages = [
                   riderPkgs.jetbrains.rider
@@ -71,9 +65,7 @@
         ];
       };
 
-      devShells.${system} = shells.devShells // {
-        esp32 = inputs.nixpkgs-esp-dev.devShells.${system}.esp32-idf;
-      };
+      devShells.${system} = shells.devShells;
 
       packages.${system}.unrealFHS = shells.unrealFHS;
     };
