@@ -10,5 +10,7 @@ pkgs.mkShell {
 
   shellHook = ''
     export DEVSHELL_NAME="javaXDDDDDDDDD-dev"
+    export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+    eval "$(starship init bash)"
   '';
 }

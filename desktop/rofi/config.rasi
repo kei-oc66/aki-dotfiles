@@ -1,0 +1,25 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+
+    font: "Mononoki Nerd Font 12";
+
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+
+    hover-select: false;
+    scroll-method: 1;
+    disable-history: false;
+
+    terminal: "kitty";
+    run-command: "{cmd}";
+    window-format: "{w}  {c}  {t}";
+}
+
+@theme "themes/breeze-dark"

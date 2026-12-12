@@ -6,6 +6,7 @@ pkgs.buildFHSEnv {
   targetPkgs =
     p: with p; [
       bashInteractive
+      starship
       alsa-lib
       dotnet-sdk_8
       mono
@@ -53,5 +54,13 @@ pkgs.buildFHSEnv {
       libxrender
     ];
 
-  runScript = ''bash --rcfile <(echo 'source "${dotfilesDir}/shells/bash/extra.sh"; PS1="(unreal-fhs) \u@\h:\w\$ "')'';
+  runScript = ''
+    bash --rcfile <(cat <<'EOF'
+    source "${dotfilesDir}/shells/bash/extra.sh"
+    export DEVSHELL_NAME="unreal shell"
+    export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+    eval "$(starship init bash)"
+    EOF
+    ) "$@"
+  '';
 }

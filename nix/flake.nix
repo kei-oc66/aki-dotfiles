@@ -2,14 +2,19 @@
   description = "Workstation Nix";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixpkgs-rider.url = "github:NixOS/nixpkgs/c25784012c9982bca5b3e0de87e90bbdac8927d3";
 
+    aerothemeplasma-nix = {
+      url = "github:nyakase/aerothemeplasma-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,6 +25,7 @@
       self,
       nixpkgs,
       home-manager,
+      aerothemeplasma-nix,
       ...
     }:
     let
@@ -47,6 +53,7 @@
           }
           ./hosts/nixos-aki
           home-manager.nixosModules.home-manager
+          aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
 
           {
             home-manager = {

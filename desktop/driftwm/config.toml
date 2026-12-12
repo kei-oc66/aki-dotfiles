@@ -1,0 +1,290 @@
+# ============================================
+# DRIFTWM — Spatial Desktop
+# Dark / Blue / Infinite Canvas
+# ============================================
+
+# General
+mod_key = "super"
+focus_follows_mouse = false
+focus_placement = "center"
+window_placement = "auto"
+
+# Start these only if installed
+autostart = ["waybar", "swaync"]
+
+# ============================================
+# Session persistence
+# ============================================
+
+[session]
+restore_windows = true
+restore_camera = true
+restore_bookmarks = true
+suspend_on_close = false
+
+# ============================================
+# Wayland environment
+# ============================================
+
+[env]
+MOZ_ENABLE_WAYLAND = "1"
+NIXOS_OZONE_WL = "1"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SDL_VIDEODRIVER = "wayland"
+
+# ============================================
+# Keyboard
+# ============================================
+
+[input.keyboard]
+layout = "us"
+repeat_rate = 30
+repeat_delay = 250
+layout_independent = true
+
+# ============================================
+# Trackpad
+# ============================================
+
+[input.trackpad]
+tap_to_click = true
+natural_scroll = true
+tap_and_drag = true
+accel_speed = 0.0
+accel_profile = "adaptive"
+disable_while_typing = true
+
+# ============================================
+# Mouse
+# ============================================
+
+[input.mouse]
+accel_speed = 0.0
+accel_profile = "adaptive"
+natural_scroll = false
+
+# ============================================
+# Canvas navigation
+# ============================================
+
+[navigation]
+trackpad_speed = 1.5
+mouse_speed = 1.0
+touch_speed = 1.0
+drift = 0.55
+camera_speed = 0.30
+
+auto_navigate_on_close = true
+auto_navigate_on_click = false
+
+pan_step = 180.0
+nudge_step = 30
+resize_step = 30
+
+anchors = [
+  [0, 0],
+  [-1800, 1800],
+  [1800, 1800],
+  [1800, -1800],
+  [-1800, -1800]
+]
+
+# ============================================
+# Zoom
+# ============================================
+
+[zoom]
+step = 1.15
+trackpad_speed = 1.0
+mouse_speed = 1.0
+touch_speed = 1.0
+
+fit_padding = 100.0
+reset_on_new_window = false
+reset_on_activation = true
+interact_min = 0.5
+
+# ============================================
+# Spatial bookmarks
+# ============================================
+
+[navigation.bookmarks]
+"1" = [-1800, 1800]
+"2" = [1800, 1800]
+"3" = [1800, -1800]
+"4" = [-1800, -1800]
+
+# ============================================
+# Snap behavior
+# ============================================
+
+[snap]
+enabled = true
+gap = 20.0
+outer_gap = 20.0
+distance = 28.0
+break_force = 35.0
+corners = true
+centers = true
+
+# ============================================
+# Window appearance
+# ============================================
+
+[decorations]
+bg_color = "#171F35"
+fg_color = "#DCE8FF"
+
+corner_radius = 12
+shadow = true
+title_bar_height = 28
+
+font = "Mononoki Nerd Font"
+font_size = 11
+font_weight = "medium"
+title_align = "left"
+
+default_mode = "minimal"
+
+border_width = 2
+border_color = "#29334D"
+border_color_focused = "#6AA9FF"
+
+opacity = 1.0
+opacity_focused = 1.0
+blur = false
+
+# ============================================
+# Animations
+# ============================================
+
+[effects]
+blur_radius = 5
+blur_strength = 1.5
+animation_speed = 0.35
+animation_scale = 0.96
+
+# ============================================
+# Background
+# ============================================
+
+[background]
+type = "default"
+
+# ============================================
+# Keyboard bindings
+# ============================================
+
+[keybindings]
+
+# Applications
+"mod+return" = "exec-terminal"
+"mod+d" = "exec-launcher"
+
+# Window management
+"mod+q" = "close-window"
+"mod+shift+q" = "suspend-window"
+"mod+f" = "toggle-fullscreen"
+"mod+g" = "fill-window"
+
+# Focus navigation
+"mod+up" = "focus-nearest up"
+"mod+down" = "focus-nearest down"
+"mod+left" = "focus-nearest left"
+"mod+right" = "focus-nearest right"
+
+# Move windows around the canvas
+"mod+shift+up" = "move-to-snap up"
+"mod+shift+down" = "move-to-snap down"
+"mod+shift+left" = "move-to-snap left"
+"mod+shift+right" = "move-to-snap right"
+
+# Pan the canvas
+"mod+ctrl+up" = "pan-viewport up"
+"mod+ctrl+down" = "pan-viewport down"
+"mod+ctrl+left" = "pan-viewport left"
+"mod+ctrl+right" = "pan-viewport right"
+
+# Zoom
+"mod+equal" = "zoom-in"
+"mod+minus" = "zoom-out"
+"mod+0" = "zoom-reset"
+
+# Infinite canvas overview
+"mod+w" = "zoom-to-fit"
+"mod+shift+w" = "zoom-to-fit-snapped"
+"mod+a" = "home-toggle"
+
+# Center and focus
+"mod+c" = "center-window"
+"mod+x" = "focus-center"
+
+# Window cycling
+"alt+tab" = "cycle-windows forward"
+"alt+shift+tab" = "cycle-windows backward"
+
+# Bookmarks
+"mod+1" = "go-to-bookmark 1"
+"mod+2" = "go-to-bookmark 2"
+"mod+3" = "go-to-bookmark 3"
+"mod+4" = "go-to-bookmark 4"
+
+"mod+shift+1" = "set-bookmark 1"
+"mod+shift+2" = "set-bookmark 2"
+"mod+shift+3" = "set-bookmark 3"
+"mod+shift+4" = "set-bookmark 4"
+
+# Lock and exit
+"mod+l" = "spawn swaylock -f -c 000000"
+"mod+ctrl+shift+q" = "quit"
+
+# ============================================
+# Mouse controls
+# ============================================
+
+[mouse.on-window]
+"alt+left" = "move-window"
+"alt+shift+left" = "move-snapped-windows"
+"alt+right" = "resize-window-snapped"
+"alt+middle" = "fit-window-snapped"
+"mod+middle" = "fill-window"
+
+[mouse.on-canvas]
+"left" = "pan-viewport"
+"trackpad-scroll" = "pan-viewport"
+"wheel-scroll" = "zoom"
+
+[mouse.anywhere]
+"mod+left" = "pan-viewport"
+"mod+wheel-scroll" = "zoom"
+
+# ============================================
+# Trackpad gestures
+# ============================================
+
+[gestures.on-canvas]
+"2-finger-pinch" = "zoom"
+
+[gestures.anywhere]
+"3-finger-swipe" = "pan-viewport"
+"4-finger-swipe" = "focus-nearest"
+"4-finger-pinch-in" = "zoom-to-fit"
+"4-finger-pinch-out" = "home-toggle"
+"4-finger-hold" = "focus-center"
+
+# ============================================
+# XWayland
+# ============================================
+
+[xwayland]
+enabled = true
+path = "xwayland-satellite"
+
+# ============================================
+# Rendering
+# ============================================
+
+[backend]
+wait_for_frame_completion = false
+disable_direct_scanout = false
+disable_hardware_cursor = false

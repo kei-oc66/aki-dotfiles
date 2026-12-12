@@ -12,6 +12,10 @@
     };
   };
 
+services.xserver.excludePackages = with pkgs; [
+  xterm
+];
+
   services.desktopManager.plasma6.enable = true;
 
   services.displayManager.sddm = {
@@ -29,6 +33,7 @@
     spectacle
     plasma-browser-integration
     krdp
+    kwalletmanager
   ];
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

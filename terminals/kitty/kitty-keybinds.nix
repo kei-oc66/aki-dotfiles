@@ -1,6 +1,6 @@
 {
-  "super+s" = "launch --location=hsplit";
-  "super+v" = "launch --location=vsplit";
+  "super+shift+s" = "launch --location=hsplit";
+  "super+shift+v" = "launch --location=vsplit";
   "super+h" = "neighboring_window left";
   "super+j" = "neighboring_window down";
   "super+k" = "neighboring_window up";

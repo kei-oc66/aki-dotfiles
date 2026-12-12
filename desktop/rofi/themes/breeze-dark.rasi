@@ -1,0 +1,114 @@
+* {
+    bg:           #191821;
+    bg-alt:       #242230;
+    bg-selected:  #332B45;
+
+    fg:           #E8DFF8;
+    fg-muted:     #938BA5;
+
+    purple:       #B99AEF;
+    purple-light: #D0B9FA;
+    border-color: #393346;
+
+    background-color: transparent;
+    text-color: @fg;
+
+    font: "Mononoki Nerd Font 12";
+}
+
+window {
+    width: 600px;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 16px;
+    background-color: @bg;
+    padding: 18px;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 12px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 11px;
+    padding: 12px 16px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @purple;
+}
+
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: @fg-muted;
+    text-color: @fg;
+    cursor-color: @purple-light;
+}
+
+message {
+    background-color: transparent;
+    padding: 4px;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    fixed-height: false;
+    spacing: 5px;
+    background-color: transparent;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px 12px;
+    border-radius: 9px;
+    spacing: 12px;
+    background-color: transparent;
+}
+
+element normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color: @purple-light;
+    border: 1px;
+    border-color: @purple;
+}
+
+element-icon {
+    size: 28px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element selected element-text {
+    text-color: @purple-light;
+}
+
+scrollbar {
+    background-color: @bg-alt;
+    handle-color: @purple;
+    width: 4px;
+}
+
+error-message {
+    background-color: @bg;
+    text-color: @fg;
+}

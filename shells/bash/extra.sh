@@ -66,16 +66,3 @@ ueclang() {
 
     echo "Compilation database copied for $name"
 }
-
-dix-last() {
-    local profile="/nix/var/nix/profiles"
-    local current
-    current=$(readlink "$profile/system")
-    local current_num=${current#system-}
-    current_num=${current_num%-link}
-
-    local previous_num=$((current_num - 1))
-
-    dix "$profile/system-${previous_num}-link" \
-        "$profile/system-${current_num}-link"
-}

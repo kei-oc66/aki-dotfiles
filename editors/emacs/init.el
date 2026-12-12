@@ -138,13 +138,6 @@
 (add-to-list 'auto-mode-alist
              '("\\.nix\\'" . nix-mode))
 
-(add-hook 'nix-mode-hook
-          (lambda ()
-            (add-hook 'before-save-hook
-                      #'nix-format-buffer nil t)))
-
-(setq nix-nixfmt-bin "nixfmt-wrapper")
-
 ;; --- Envrc ---
 (envrc-global-mode +1)
 

@@ -9,7 +9,6 @@
 
   services.asusd.enable = true;
 
-  # Battery charging limit
   systemd.services.battery-charge-limit = {
     description = "Set battery charging limit to 80%";
     wantedBy = [ "multi-user.target" ];
@@ -41,8 +40,6 @@
           fi
         ''
       );
-
-      RestartSec = "3s";
     };
   };
 

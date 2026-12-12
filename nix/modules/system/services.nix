@@ -1,7 +1,9 @@
 { pkgs, ... }:
 
 {
-  services.journald.extraConfig = "Storage=persistent";
+  services.journald.settings.Journal = {
+    Storage = "persistent";
+  };
 
   programs.appimage = {
     enable = true;
@@ -16,7 +18,4 @@
     brightnessctl
   ];
 
-  systemd.targets.multi-user.wants = [
-    "warp-svc.service"
-  ];
 }

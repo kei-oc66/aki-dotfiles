@@ -1,6 +1,6 @@
 {
   format = ''
-    $username$hostname''${env_var.DEVSHELL_NAME}$directory$rust$git_branch$golang$terraform$docker_context$python$nodejs$battery$cmd_duration$character
+    $env_var$username$hostname$directory$rust$git_branch$golang$terraform$docker_context$python$nodejs$battery$cmd_duration$character
     [╰─λ: ](bold green)
   '';
 
@@ -19,7 +19,7 @@
 
   env_var.DEVSHELL_NAME = {
     variable = "DEVSHELL_NAME";
-    format = "[$env_value](bold cyan) ";
+    format = "([$env_value](bold cyan)) ";
   };
 
   character = {
