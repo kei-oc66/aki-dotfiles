@@ -14,5 +14,7 @@
   home.homeDirectory = "/home/aki";
   home.stateVersion = "26.05";
 
-  home.packages = import ../../packages.nix { inherit pkgs; };
+  home.packages = import ../../packages.nix {
+    inherit pkgs;
+  };
 }

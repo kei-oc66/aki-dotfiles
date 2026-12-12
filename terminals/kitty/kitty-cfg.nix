@@ -1,7 +1,7 @@
 {
   # Window
   hide_window_decorations = "no";
-  window_padding_width = "0 0 0 0";
+  window_padding_width = "5";
   confirm_os_window_close = "0";
 
   background_opacity = "0.9";
@@ -11,12 +11,12 @@
   font_size = "20.0";
 
   # No sound
-  enable_audio_bell = "no";
+  enable_audio_bell = "yes";
   visual_bell_duration = "0.0";
 
   # Cursor
-  cursor_shape = "beam";
-  cursor_blink_interval = "0";
+  cursor_shape = "block";
+  cursor_blink_interval = "0.6";
   cursor = "#9783b1";
   cursor_text_color = "#251D2F";
 

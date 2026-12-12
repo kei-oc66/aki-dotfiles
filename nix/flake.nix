@@ -57,7 +57,9 @@
 
           {
             home-manager = {
-              extraSpecialArgs = { inherit dotfilesDir; };
+              extraSpecialArgs = {
+                inherit dotfilesDir;
+              };
 
               useGlobalPkgs = true;
               useUserPackages = true;

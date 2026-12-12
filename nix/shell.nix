@@ -7,6 +7,7 @@ let
   vulkanEnv = import ./devshells/vulkan.nix { inherit pkgs; };
   cLangEnv = import ./devshells/c.nix { inherit pkgs; };
   javaEnv = import ./devshells/java.nix { inherit pkgs; };
+  unrealDev = import ./devshells/unreal-dev.nix { inherit pkgs; };
 in
 {
   inherit unrealFHS;
@@ -16,5 +17,6 @@ in
     vulkan = vulkanEnv;
     c = cLangEnv;
     java = javaEnv;
+    unreal-dev = unrealDev;
   };
 }

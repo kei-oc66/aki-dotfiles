@@ -27,8 +27,4 @@ with pkgs;
         '';
       })
   )
-
-  (writeShellScriptBin "nixfmt-wrapper" ''
-    exec ${nixfmt}/bin/nixfmt - "$@"
-  '')
 ]

@@ -16,33 +16,32 @@ unreal() {
     disown 2>/dev/null || true
 }
 
-gomode() {
-    case "$1" in
-      perf|performance)
-        asusctl profile set Performance
-        echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
-        echo "Switched to Performance (EC + governor)"
-        ;;
-      balanced)
-        asusctl profile set Balanced
-        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
-        echo "Switched to Balanced (EC + governor)"
-        ;;
-      quiet|save|powersave)
-        asusctl profile set Quiet
-        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
-        echo "Switched to Quiet/Powersave (EC + governor)"
-        ;;
-      *)
-        echo "Usage: gomode [perf|balanced|quiet]"
-        ;;
-    esac
-}
-
 uebuild() {
-    local proj=$(ls "$PWD"/*.uproject | head -n1)
-    local name=$(basename "$proj" .uproject)
-    "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" "${name}Editor" Linux "${1:-Development}" -project="$proj" -NoHotReload -waitmutex
+    local proj
+    proj=$(find "$PWD" -maxdepth 1 -name "*.uproject" -print -quit)
+
+    if [[ -z "$proj" ]]; then
+        echo "Error: No .uproject found"
+        return 1
+    fi
+
+    local name
+    name=$(basename "$proj" .uproject)
+
+    local cmd
+    cmd=$(printf '%q ' \
+        "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" \
+        "${name}Editor" Linux "${1:-Development}" \
+        "-project=$proj" -NoHotReload -waitmutex)
+
+    nix run "$HOME/.aki-dotfiles/nix#unrealFHS" -- \
+        -c "cd \"$UE_ENGINE\" && exec $cmd" \
+        2>&1 | tee build.log | sed -u -E \
+            -e 's/(error:|fatal error:)/\x1b[1;31m\1\x1b[0m/Ig' \
+            -e 's/(warning:)/\x1b[1;33m\1\x1b[0m/Ig'
+
+    local -a status=("${PIPESTATUS[@]}")
+    return "${status[0]}"
 }
 
 ueclang() {
@@ -65,4 +64,27 @@ ueclang() {
     cp "$UE_ENGINE/compile_commands.json" "$PWD/compile_commands.json" || return 1
 
     echo "Compilation database copied for $name"
+}
+
+gomode() {
+    case "$1" in
+      perf|performance)
+        asusctl profile set Performance
+        echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Performance (EC + governor)"
+        ;;
+      balanced)
+        asusctl profile set Balanced
+        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Balanced (EC + governor)"
+        ;;
+      quiet|save|powersave)
+        asusctl profile set Quiet
+        echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null
+        echo "Switched to Quiet/Powersave (EC + governor)"
+        ;;
+      *)
+        echo "Usage: gomode [perf|balanced|quiet]"
+        ;;
+    esac
 }
