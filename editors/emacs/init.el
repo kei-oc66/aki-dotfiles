@@ -70,8 +70,7 @@
           #'ansi-color-compilation-filter)
 
 ;; --- Compile ---
-;; Default for Meson projects. Unreal projects override this in their
-;; .dir-locals.el: ((nil . ((compile-command . "uebuild"))))
+;; Default for Meson projects. Unreal projects override this in their ;; .dir-locals.el: ((nil . ((compile-command . "uebuild"))))
 (setq project-vc-extra-root-markers '("meson.options" "*.uproject" "Makefile"))
 (setq compile-command "make")
 

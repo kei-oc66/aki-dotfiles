@@ -2,14 +2,10 @@
 
 with pkgs;
 [
-  vim
   gcc
   clang-tools
-  haskell-language-server
   ormolu
   ghc
-  zig
-  zls
   csharp-ls
   dotnet-sdk_10
 

@@ -13,4 +13,6 @@ with pkgs;
   yt-dlp
   dix
   rom
+  fetch
+  mov-cli
 ]

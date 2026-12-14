@@ -11,4 +11,5 @@ with pkgs;
   kdePackages.okular
   ani-cli
   mpv
+  lmms
 ]

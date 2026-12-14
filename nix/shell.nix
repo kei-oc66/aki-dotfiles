@@ -8,6 +8,7 @@ let
   cLangEnv = import ./devshells/c.nix { inherit pkgs; };
   javaEnv = import ./devshells/java.nix { inherit pkgs; };
   unrealDev = import ./devshells/unreal-dev.nix { inherit pkgs; };
+  zigEnv = import ./devshells/zig.nix { inherit pkgs; };
 in
 {
   inherit unrealFHS;
@@ -18,5 +19,6 @@ in
     c = cLangEnv;
     java = javaEnv;
     unreal-dev = unrealDev;
+    zig = zigEnv;
   };
 }
