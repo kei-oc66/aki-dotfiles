@@ -9,7 +9,7 @@ with pkgs;
   obs-studio
   rofi
   kdePackages.okular
-  ani-cli
   mpv
   lmms
+  libreoffice
 ]

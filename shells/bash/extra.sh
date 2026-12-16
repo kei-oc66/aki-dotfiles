@@ -88,3 +88,55 @@ gomode() {
         ;;
     esac
 }
+
+unreal-build-env() {
+  local out
+  out=$(nix-build --no-out-link -E '
+    import /home/aki/.aki-dotfiles/nix/devshells/unreal.nix {
+      pkgs = import <nixpkgs> {};
+      dotfilesDir = "$HOME/.aki-dotfiles";
+    }') || return
+  "$out/bin/unreal-build-env" "$@"
+}
+
+_auto_unreal() {
+  local status=$?
+  local proj="$HOME/Documents/Unreal Projects"
+
+  if [[ $PWD != "$_last_dir" ]]; then
+    _last_dir=$PWD
+    if [[ "$PWD/" == "$proj/"* ]]; then
+      if [[ $DEVSHELL_NAME != "unreal shell" ]]; then
+        local back=$(mktemp)
+        AUTO_FHS_FILE=$back unreal-build-env
+        [[ -s $back ]] && cd "$(cat "$back")"
+        rm -f "$back"
+        _last_dir=$PWD
+      fi
+    elif [[ -n $AUTO_FHS_FILE && -z $(jobs -p) ]]; then
+      pwd > "$AUTO_FHS_FILE"
+      exit
+    fi
+  fi
+  return $status
+}
+PROMPT_COMMAND="_auto_unreal${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+
+uemacs() {
+  unreal-build-env -c 'exec emacs "$@"' emacs "$@"
+}
+
+go-shell() {
+    local flake="$HOME/.aki-dotfiles/nix"
+
+    if [ -z "$1" ]; then
+        echo "Usage: go-shell <name>"
+        echo "Available:"
+        nix eval --raw "$flake#devShells.$(nix eval --impure --raw --expr builtins.currentSystem)" \
+            --apply 'x: builtins.concatStringsSep "\n" (builtins.attrNames x)' 2>/dev/null
+        echo
+        return 1
+    fi
+
+    nix develop "$flake#$1" -c "$SHELL"
+}

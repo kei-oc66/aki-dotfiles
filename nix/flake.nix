@@ -6,8 +6,6 @@
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nixpkgs-rider.url = "github:NixOS/nixpkgs/c25784012c9982bca5b3e0de87e90bbdac8927d3";
-
     aerothemeplasma-nix = {
       url = "github:nyakase/aerothemeplasma-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,10 +30,6 @@
       system = "x86_64-linux";
       dotfilesDir = "$HOME/.aki-dotfiles";
       pkgs = import nixpkgs { inherit system; };
-      riderPkgs = import inputs.nixpkgs-rider {
-        inherit system;
-        config.allowUnfree = true;
-      };
       shells = import ./shell.nix { inherit pkgs dotfilesDir; };
     in
     {
@@ -67,9 +61,6 @@
               users.aki = {
                 imports = [ ./users/aki/home.nix ];
 
-                home.packages = [
-                  riderPkgs.jetbrains.rider
-                ];
               };
 
               backupFileExtension = "backup";

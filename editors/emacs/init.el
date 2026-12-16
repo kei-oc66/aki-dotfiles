@@ -153,7 +153,8 @@
                     "--header-insertion=never"
                     "--background-index"
                     "--clang-tidy=false"
-                    "-j=2"))))
+                    "-j=2"
+		    "--pch-storage=disk"))))
 
 (with-eval-after-load 'eglot
   (evil-define-key 'normal eglot-mode-map
@@ -161,6 +162,8 @@
 
   (evil-define-key 'normal eglot-mode-map
     (kbd "gD") #'eglot-find-declaration))
+
+(add-to-list 'auto-mode-alist '("\\.h\\'" . c++-mode))
 
 ;; --- Flymake ---
 (setq flymake-fringe-indicator-position nil)
@@ -259,11 +262,7 @@
     "t"   '(:ignore t :which-key "toggle")
     "t t" '(treemacs-add-and-display-current-project-exclusively
             :which-key "treemacs project")
-    "t e" '(treemacs :which-key "toggle treemacs")
-
-    ;; Themes
-    "t d" '(my/load-dark-theme :which-key "dark theme")
-    "t l" '(my/load-light-theme :which-key "light theme")))
+    "t e" '(treemacs :which-key "toggle treemacs")))
 
 ;; --- C/C++ indentation ---
 (defun my/cpp-tabs ()
@@ -276,7 +275,8 @@
 
   (add-hook 'before-save-hook
             (lambda ()
-              (when (eglot-managed-p)
+              (when (and (eglot-managed-p)
+                         (locate-dominating-file default-directory ".clang-format"))
                 (eglot-format-buffer)))
             nil t))
 

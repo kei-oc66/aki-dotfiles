@@ -4,10 +4,6 @@ with pkgs;
 [
   gcc
   clang-tools
-  ormolu
-  ghc
-  csharp-ls
-  dotnet-sdk_10
 
   (
     (unityhub.override {

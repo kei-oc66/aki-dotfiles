@@ -2,18 +2,13 @@
 
 pkgs.mkShell {
   packages = with pkgs; [
-    clang
-    lld
-    cmake
-    ninja
-    python3
-    git
     dotnet-sdk_8
+    csharp-ls
     mono
   ];
 
   shellHook = ''
-    export DEVSHELL_NAME="unreal-dev"
+    export DEVSHELL_NAME="csharp-dev"
     export STARSHIP_CONFIG="$HOME/.config/starship.toml"
     eval "$(starship init bash)"
   '';

@@ -15,4 +15,5 @@ with pkgs;
   rom
   fetch
   mov-cli
+  ani-cli
 ]

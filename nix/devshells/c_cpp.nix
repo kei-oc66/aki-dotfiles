@@ -18,10 +18,11 @@ pkgs.mkShell {
     raygui
     sfml
     glm
+    cglm
   ];
 
   shellHook = ''
-    export DEVSHELL_NAME="c-dev"
+    export DEVSHELL_NAME="c/cpp-dev"
     export STARSHIP_CONFIG="$HOME/.config/starship.toml"
     eval "$(starship init bash)"
   '';

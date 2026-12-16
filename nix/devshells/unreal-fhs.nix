@@ -1,7 +1,7 @@
 { pkgs, dotfilesDir, ... }:
 
 pkgs.buildFHSEnv {
-  name = "unreal-build-env";
+  name = "unreal-fhs";
 
   targetPkgs =
     p: with p; [
@@ -11,6 +11,7 @@ pkgs.buildFHSEnv {
       dotnet-sdk_8
       mono
       clang
+      clang-tools
       lld
       cmake
       python3
@@ -52,6 +53,10 @@ pkgs.buildFHSEnv {
       libxinerama
       libxext
       libxrender
+      vulkan-loader
+      icu
+      openssl
+      zlib
     ];
 
   runScript = ''
@@ -60,6 +65,7 @@ pkgs.buildFHSEnv {
     export DEVSHELL_NAME="unreal shell"
     export STARSHIP_CONFIG="$HOME/.config/starship.toml"
     eval "$(starship init bash)"
+    source "${dotfilesDir}/shells/bash/auto-unreal.sh"
     EOF
     ) "$@"
   '';
