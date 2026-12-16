@@ -30,7 +30,6 @@
 (setq create-lockfiles nil)
 
 ;; --- Fido mode ---
-(fido-mode 1)
 (electric-pair-mode 1)
 
 ;; --- Tabs ---
@@ -71,7 +70,7 @@
 
 ;; --- Compile ---
 ;; Default for Meson projects. Unreal projects override this in their ;; .dir-locals.el: ((nil . ((compile-command . "uebuild"))))
-(setq project-vc-extra-root-markers '("meson.options" "*.uproject" "Makefile"))
+(setq project-vc-extra-root-markers '("meson.options" "*.uproject" "Makefile" "*.sln" ))
 (setq compile-command "make")
 
 (global-set-key (kbd "C-c c") #'project-compile)
@@ -185,6 +184,21 @@
       corfu-auto-delay 0.1
       corfu-auto-prefix 1)
 
+(with-eval-after-load 'corfu
+  (set-face-attribute 'corfu-default nil
+                      :height 160
+                      :background "#251D2F"
+                      :foreground "#c4b8d3")
+
+  (set-face-attribute 'corfu-current nil
+                      :height 160
+                      :background "#9783b1"
+                      :foreground "#1A1521"
+                      :weight 'bold)
+
+  (set-face-attribute 'corfu-border nil
+                      :background "#7A619A"))
+
 ;; --- Meson ---
 (require 'meson-mode)
 
@@ -288,6 +302,8 @@
 
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
-               '(csharp-mode . ("csharp-ls"))))
+               '((csharp-mode csharp-ts-mode)
+                 . ("csharp-ls"))))
+(add-hook 'csharp-ts-mode-hook #'eglot-ensure)
 
 ;;; init.el ends here

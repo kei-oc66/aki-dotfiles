@@ -1,21 +1,50 @@
-{ pkgs, config, ... }:
 
+{ pkgs, config, inputs, ... }:
+
+let
+  emacsPackages = import ../../../editors/emacs/emacs-pkgs.nix;
+
+  neomacs = inputs.neomacs.packages.${pkgs.system}.default;
+
+  neomacsEpkgs = pkgs.emacsPackagesFor neomacs;
+
+  neomacsWithPackages =
+    neomacsEpkgs.emacsWithPackages emacsPackages;
+
+  neomacsRenamed = pkgs.runCommand "neomacs-renamed" {} ''
+    mkdir -p $out/bin
+
+    ln -s ${neomacsWithPackages}/bin/neomacs $out/bin/neomacs
+    ln -s ${neomacsWithPackages}/bin/neomacsclient $out/bin/neomacsclient
+  '';
+in
 {
-  programs.emacs = {
-    enable = true;
-    package = pkgs.emacs-pgtk;
-    extraPackages = import ../../../editors/emacs/emacs-pkgs.nix;
+  systemd.user.services.neomacs = {
+    Unit = {
+      Description = "Neomacs daemon";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+
+    Service = {
+      Type = "forking";
+      ExecStart = "${neomacsRenamed}/bin/neomacs --daemon=main";
+      ExecStop = "${neomacsRenamed}/bin/neomacsclient -s main -e '(kill-emacs)'";
+      Restart = "on-failure";
+    };
+
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
   };
 
-  services.emacs = {
-    enable = true;
-    startWithUserSession = "graphical";
-    client.enable = true;
-  };
+  home.packages =
+    [ neomacsRenamed ]
+    ++ import ../../../editors/neovim/nvim-pkgs.nix {
+      inherit pkgs;
+    };
 
-  home.packages = import ../../../editors/neovim/nvim-pkgs.nix {
-    inherit pkgs;
-  };
   xdg.configFile."nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.aki-dotfiles/editors/neovim";
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.aki-dotfiles/editors/neovim";
 }

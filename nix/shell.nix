@@ -9,6 +9,7 @@ let
   javaEnv   = import ./devshells/java.nix   { inherit pkgs; };
   zigEnv    = import ./devshells/zig.nix    { inherit pkgs; };
   csEnv     = import ./devshells/csharp.nix { inherit pkgs; };
+  simpleUeEnv     = import ./devshells/simple_unreal_shell.nix { inherit pkgs; };
 in
 {
   inherit unrealFHS;
@@ -20,5 +21,6 @@ in
     java   = javaEnv;
     zig    = zigEnv;
     csharp = csEnv;
+    simple_unreal_shell = simpleUeEnv;
   };
 }

@@ -9,7 +9,6 @@
     ../../modules/system/services.nix
     ../../modules/system/nix.nix
     ../../users/aki/default.nix
-    ../../../desktop/kde/aeroshell.nix
   ];
 
   system.stateVersion = "26.05";

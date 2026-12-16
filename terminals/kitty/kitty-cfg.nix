@@ -22,10 +22,12 @@
   visual_bell_duration = "0.0";
 
   # Cursor
-  cursor_shape = "underline";
+  cursor_shape = "block";
   cursor_blink_interval = "0.6";
   cursor = "#9783b1";
   cursor_text_color = "#251D2F";
+  cursor_trail = "3";
+  cursor_trail_decay = "0.1 0.4";
 
   # Scrollback
   scrollback_lines = "10000";

@@ -10,6 +10,5 @@ with pkgs;
   rofi
   kdePackages.okular
   mpv
-  lmms
   libreoffice
 ]

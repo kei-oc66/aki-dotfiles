@@ -1,7 +1,7 @@
 { pkgs, dotfilesDir, ... }:
 
 pkgs.buildFHSEnv {
-  name = "unreal-fhs";
+  name = "unreal-build-env";
 
   targetPkgs =
     p: with p; [
@@ -62,10 +62,9 @@ pkgs.buildFHSEnv {
   runScript = ''
     bash --rcfile <(cat <<'EOF'
     source "${dotfilesDir}/shells/bash/extra.sh"
-    export DEVSHELL_NAME="unreal shell"
+    export DEVSHELL_NAME="unreal-fhs"
     export STARSHIP_CONFIG="$HOME/.config/starship.toml"
     eval "$(starship init bash)"
-    source "${dotfilesDir}/shells/bash/auto-unreal.sh"
     EOF
     ) "$@"
   '';

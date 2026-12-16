@@ -6,11 +6,10 @@
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    aerothemeplasma-nix = {
-      url = "github:nyakase/aerothemeplasma-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    neomacs.url = "github:eval-exec/neomacs";
+    
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,7 +22,6 @@
       self,
       nixpkgs,
       home-manager,
-      aerothemeplasma-nix,
       ...
     }:
     let
@@ -47,12 +45,11 @@
           }
           ./hosts/nixos-aki
           home-manager.nixosModules.home-manager
-          aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
 
           {
             home-manager = {
               extraSpecialArgs = {
-                inherit dotfilesDir;
+                inherit inputs dotfilesDir;
               };
 
               useGlobalPkgs = true;
