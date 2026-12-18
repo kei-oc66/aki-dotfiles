@@ -4,14 +4,14 @@
   window_padding_width = "5";
   confirm_os_window_close = "0";
 
-  background_opacity = "0.9";
+  background_opacity = "0.85";
 
   # Bg image
-  background_image = "/home/aki/Pictures/kitty2.png";
-  background_image_layout = "cscaled";
-  background_image_linear = "yes";
+  # background_image = "/home/aki/Pictures/kitty2.png";
+  # background_image_layout = "cscaled";
+  # background_image_linear = "yes";
 
-  background_tint = "0.88";
+  # background_tint = "0.88";
   
   # Font
   font_family = "Mononoki Nerd Font Mono";

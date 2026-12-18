@@ -54,6 +54,7 @@ pkgs.buildFHSEnv {
       libxext
       libxrender
       vulkan-loader
+      vulkan-tools
       icu
       openssl
       zlib

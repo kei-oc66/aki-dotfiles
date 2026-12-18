@@ -1,20 +1,16 @@
+
 {
   description = "Workstation Nix";
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
-
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    };
-
     neomacs.url = "github:eval-exec/neomacs";
-    
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
@@ -43,6 +39,7 @@
               })
             ];
           }
+
           ./hosts/nixos-aki
           home-manager.nixosModules.home-manager
 
@@ -57,7 +54,6 @@
 
               users.aki = {
                 imports = [ ./users/aki/home.nix ];
-
               };
 
               backupFileExtension = "backup";
@@ -67,7 +63,6 @@
       };
 
       devShells.${system} = shells.devShells;
-
       packages.${system}.unrealFHS = shells.unrealFHS;
     };
 }

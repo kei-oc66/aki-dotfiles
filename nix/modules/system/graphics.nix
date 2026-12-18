@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -10,10 +11,36 @@
     "nvidia"
   ];
 
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{device}=="0x25a2", TEST=="power/control", ATTR{power/control}="on"
+  '';
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
+
+systemd.services.nvidia-rescan = {
+  description = "Rescan PCI bus for missing NVIDIA dGPU";
+  wantedBy = [ "multi-user.target" ];
+  before = [ "display-manager.service" ];
+  serviceConfig = {
+    Type = "oneshot";
+    RemainAfterExit = true;
+  };
+  script = ''
+    for i in 1 2 3 4 5; do
+      if [ -e /sys/bus/pci/devices/0000:01:00.0 ]; then
+        break
+      fi
+      echo 1 > /sys/bus/pci/rescan
+      sleep 2
+    done
+    ${pkgs.kmod}/bin/modprobe nvidia || true
+    ${pkgs.kmod}/bin/modprobe nvidia_drm || true
+    ${pkgs.kmod}/bin/modprobe nvidia_uvm || true
+  '';
+};
 
   hardware.nvidia = {
     modesetting.enable = true;
