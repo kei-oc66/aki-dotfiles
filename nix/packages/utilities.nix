@@ -14,6 +14,7 @@ with pkgs;
   dix
   rom
   fetch
+  kdePackages.ark
   mov-cli
   ani-cli
 ]
