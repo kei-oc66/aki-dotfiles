@@ -6,9 +6,5 @@ pkgs.mkShell {
     zls
   ];
 
-  shellHook = ''
-    export DEVSHELL_NAME="zig-dev"
-    export STARSHIP_CONFIG="$HOME/.config/starship.toml"
-    eval "$(starship init bash)"
-  '';
+  shellHook = import ./hook.nix "zig";
 }

@@ -7,9 +7,5 @@ pkgs.mkShell {
     mono
   ];
 
-  shellHook = ''
-    export DEVSHELL_NAME="csharp-dev"
-    export STARSHIP_CONFIG="$HOME/.config/starship.toml"
-    eval "$(starship init bash)"
-  '';
+  shellHook = import ./hook.nix "csharp";
 }

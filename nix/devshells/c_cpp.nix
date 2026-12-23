@@ -21,9 +21,5 @@ pkgs.mkShell {
     cglm
   ];
 
-  shellHook = ''
-    export DEVSHELL_NAME="c/cpp-dev"
-    export STARSHIP_CONFIG="$HOME/.config/starship.toml"
-    eval "$(starship init bash)"
-  '';
+  shellHook = import ./hook.nix "c/cpp";
 }
