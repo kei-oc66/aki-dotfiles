@@ -56,10 +56,15 @@ ueclang() {
     local name
     name=$(basename "$proj" .uproject)
 
-    "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" \
+    local cmd
+    cmd=$(printf '%q ' \
+        "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" \
         -mode=GenerateClangDatabase \
-        -project="$proj" \
-        "${name}Editor" Linux Development || return 1
+        "-project=$proj" \
+        "${name}Editor" Linux Development)
+
+    nix run "$HOME/.aki-dotfiles/nix#unrealFHS" -- \
+        -c "cd \"$UE_ENGINE\" && exec $cmd" || return 1
 
     cp "$UE_ENGINE/compile_commands.json" "$PWD/compile_commands.json" || return 1
 
