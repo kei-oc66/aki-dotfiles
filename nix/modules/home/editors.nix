@@ -4,7 +4,7 @@
 let
   emacsPackages = import ../../../editors/emacs/emacs-pkgs.nix;
 
-  neomacs = inputs.neomacs.packages.${pkgs.system}.default;
+  neomacs = inputs.neomacs.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   neomacsEpkgs = pkgs.emacsPackagesFor neomacs;
 
