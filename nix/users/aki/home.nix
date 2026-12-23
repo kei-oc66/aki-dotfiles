@@ -10,7 +10,7 @@
     ../../modules/home/git.nix
     ../../modules/home/gamedev.nix
     ../../modules/home/cli.nix
-
+    ../../modules/home/media.nix
   ];
 
   home.username = "aki";
@@ -19,6 +19,7 @@
 
   aki.gamedev.enable = true;
   aki.cli.enable = true;
+  aki.media.enable = true;
 
   home.packages = import ../../packages.nix {
     inherit pkgs;
