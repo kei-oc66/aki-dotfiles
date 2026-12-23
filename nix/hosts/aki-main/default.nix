@@ -1,4 +1,6 @@
 {
+  networking.hostName = "aki-main";
+  
   imports = [
     ./hardware-configuration.nix
     ../../modules/system/boot.nix

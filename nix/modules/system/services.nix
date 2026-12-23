@@ -5,6 +5,8 @@
     Storage = "persistent";
   };
 
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "15s";
+
   programs.appimage = {
     enable = true;
     binfmt = true;

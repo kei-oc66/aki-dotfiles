@@ -1,4 +1,6 @@
 {
+  networking.hostName = "aki-work";
+
   imports = [
     # ./hardware-configuration.nix
 
@@ -10,8 +12,6 @@
     # Shared user configuration
     ../../users/aki/default.nix
   ];
-
-  networking.hostName = "work-machine";
 
   system.stateVersion = "26.05";
 }

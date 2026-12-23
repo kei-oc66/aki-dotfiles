@@ -27,7 +27,7 @@
       shells = import ./shell.nix { inherit pkgs dotfilesDir; };
     in
     {
-      nixosConfigurations.nixos-aki = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.aki-main = nixpkgs.lib.nixosSystem {
         inherit system;
 
         modules = [
@@ -40,7 +40,7 @@
             ];
           }
 
-          ./hosts/nixos-aki
+          ./hosts/aki-main
           home-manager.nixosModules.home-manager
 
           {

@@ -306,4 +306,17 @@
                  . ("csharp-ls"))))
 (add-hook 'csharp-ts-mode-hook #'eglot-ensure)
 
+;; Stop neomacs from changing the cursor color by itself
+(customize-set-variable 'neomacs-effect-cursor-color-cycle '(:enabled nil))
+
+;; My cursor color for each Evil mode
+(setq evil-normal-state-cursor   '("#9783b1" box)
+      evil-insert-state-cursor   '("#A6E22E" (bar . 3))
+      evil-visual-state-cursor   '("#FD971F" box)
+      evil-replace-state-cursor  '("#F92672" (hbar . 3))
+      evil-operator-state-cursor '("#9783b1" (hbar . 6))
+      evil-motion-state-cursor   '("#9783b1" box)
+      evil-emacs-state-cursor    '("#66D9EF" box))
+
 ;;; init.el ends here
+

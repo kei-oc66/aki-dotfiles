@@ -10,6 +10,7 @@ let
   zigEnv    = import ./devshells/zig.nix    { inherit pkgs; };
   csEnv     = import ./devshells/csharp.nix { inherit pkgs; };
   simpleUeEnv     = import ./devshells/simple_unreal_shell.nix { inherit pkgs; };
+  godotEnv     = import ./devshells/godot.nix { inherit pkgs; };
 in
 {
   inherit unrealFHS;
@@ -22,5 +23,6 @@ in
     zig    = zigEnv;
     csharp = csEnv;
     simple_unreal_shell = simpleUeEnv;
+    godot_cpp = godotEnv;
   };
 }

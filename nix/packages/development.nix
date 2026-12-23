@@ -4,7 +4,6 @@ with pkgs;
 [
   gcc
   clang-tools
-
   (
     (unityhub.override {
       extraLibs = pkgs: [
