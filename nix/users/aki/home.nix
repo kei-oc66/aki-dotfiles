@@ -9,6 +9,7 @@
     ../../modules/home/terminal.nix
     ../../modules/home/git.nix
     ../../modules/home/gamedev.nix
+    ../../modules/home/cli.nix
 
   ];
 
@@ -17,6 +18,7 @@
   home.stateVersion = "26.05";
 
   aki.gamedev.enable = true;
+  aki.cli.enable = true;
 
   home.packages = import ../../packages.nix {
     inherit pkgs;
