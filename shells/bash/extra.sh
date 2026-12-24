@@ -60,9 +60,10 @@ ueclang() {
     cmd=$(printf '%q ' \
         "$UE_ENGINE/Engine/Build/BatchFiles/RunUBT.sh" \
         -mode=GenerateClangDatabase \
+        -NoExecCodeGenActions \
         "-project=$proj" \
         "${name}Editor" Linux Development)
-
+    
     nix run "$HOME/.aki-dotfiles/nix#unrealFHS" -- \
         -c "cd \"$UE_ENGINE\" && exec $cmd" || return 1
 
@@ -106,5 +107,5 @@ go-shell() {
         return 1
     fi
 
-    nix develop "$flake#$1" -c "$SHELL"
+    nix develop "$flake#$1" -c /run/current-system/sw/bin/bash
 }
