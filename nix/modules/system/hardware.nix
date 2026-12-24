@@ -9,6 +9,8 @@
 
   services.asusd.enable = true;
 
+  zramSwap.enable = true;
+
   systemd.services.battery-charge-limit = {
     description = "Set battery charging limit to 80%";
     wantedBy = [ "multi-user.target" ];
