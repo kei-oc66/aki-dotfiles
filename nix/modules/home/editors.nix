@@ -1,4 +1,3 @@
-
 { pkgs, config, inputs, ... }:
 
 let
@@ -47,4 +46,8 @@ in
   xdg.configFile."nvim".source =
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/.aki-dotfiles/editors/neovim";
+
+  xdg.configFile."emacs/init.el".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.aki-dotfiles/editors/emacs/init.el";
 }
