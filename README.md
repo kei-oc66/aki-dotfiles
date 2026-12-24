@@ -2,6 +2,8 @@
 
 My NixOS setup for game development and everyday use, built with flakes and Home Manager.
 
+![Check flake](https://github.com/kei-oc66/aki-dotfiles/actions/workflows/check.yml/badge.svg)
+
 | | |
 |---|---|
 | **OS** | NixOS 26.11 |
