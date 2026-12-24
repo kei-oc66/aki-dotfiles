@@ -1,4 +1,8 @@
+{lib, ...} :
+
 {
+  fileSystems."/boot".options = lib.mkForce [ "fmask=0077" "dmask=0077" ];
+  
   networking.hostName = "aki-main";
   
   imports = [
